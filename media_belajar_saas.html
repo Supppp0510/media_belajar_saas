@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Belajar SaaS — SMK Kelas XII</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --card: #1a2235;
+    --border: #2a3a55;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --glow: 0 0 20px rgba(0,212,255,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid effect */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 60px 24px 40px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(0,212,255,0.05) 0%, transparent 100%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 40%, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s ease forwards;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s ease forwards;
+  }
+
+  /* ===== NAV TABS ===== */
+  nav {
+    display: flex;
+    gap: 0;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(10,14,26,0.95);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+
+  .tab {
+    padding: 16px 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+
+  .tab:hover { color: var(--text); }
+  .tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    display: none;
+    padding: 40px 24px;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.4s ease;
+  }
+  section.active { display: block; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+
+  .card p, .card li {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #94a3b8;
+  }
+
+  .card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .card ul li {
+    padding: 6px 0 6px 20px;
+    position: relative;
+  }
+
+  .card ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* ===== CLOUD MODEL COMPARE ===== */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 600px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+
+  .model-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .model-card:hover, .model-card.selected {
+    transform: scale(1.03);
+  }
+
+  .model-card.iaas { border-top: 3px solid var(--warn); }
+  .model-card.paas { border-top: 3px solid var(--accent2); }
+  .model-card.saas { border-top: 3px solid var(--accent3); }
+  .model-card.selected { box-shadow: 0 0 24px rgba(0,212,255,0.2); }
+
+  .model-icon { font-size: 36px; margin-bottom: 12px; }
+  .model-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .model-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ===== LAYER DIAGRAM ===== */
+  .layer-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 20px 0;
+  }
+
+  .layer {
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .layer:hover { transform: translateX(6px); }
+  .layer .layer-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  .layer.user { background: rgba(16,185,129,0.15); border-left: 3px solid var(--accent3); }
+  .layer.app  { background: rgba(0,212,255,0.12); border-left: 3px solid var(--accent); }
+  .layer.data { background: rgba(124,58,237,0.15); border-left: 3px solid var(--accent2); }
+  .layer.runtime { background: rgba(245,158,11,0.12); border-left: 3px solid var(--warn); }
+  .layer.infra { background: rgba(239,68,68,0.1); border-left: 3px solid var(--danger); }
+
+  /* ===== QUIZ ===== */
+  .quiz-container { max-width: 700px; margin: 0 auto; }
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    display: none;
+    animation: fadeUp 0.3s ease;
+  }
+  .question-card.active { display: block; }
+
+  .q-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .q-text {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    line-height: 1.5;
+    color: #fff;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option {
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+    background: var(--surface);
+    text-align: left;
+    color: var(--text);
+  }
+  .option:hover { border-color: var(--accent); background: rgba(0,212,255,0.06); }
+  .option.correct { border-color: var(--accent3); background: rgba(16,185,129,0.15); color: #fff; }
+  .option.wrong { border-color: var(--danger); background: rgba(239,68,68,0.12); }
+
+  .feedback {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: none;
+    line-height: 1.7;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct-fb { background: rgba(16,185,129,0.1); border: 1px solid var(--accent3); color: #6ee7b7; }
+  .feedback.wrong-fb { background: rgba(239,68,68,0.1); border: 1px solid var(--danger); color: #fca5a5; }
+
+  .btn-next {
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: var(--accent);
+    color: #0a0e1a;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: none;
+    transition: all 0.2s;
+  }
+  .btn-next:hover { background: #00b4d8; transform: translateY(-1px); }
+  .btn-next.show { display: inline-block; }
+
+  .quiz-progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .progress-dot {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+  .progress-dot.done { background: var(--accent); }
+  .progress-dot.current { background: var(--accent2); }
+
+  .score-board {
+    display: none;
+    text-align: center;
+    padding: 48px 24px;
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .score-board.show { display: block; }
+  .score-number {
+    font-size: 72px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: 'Space Mono', monospace;
+  }
+  .score-label { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .score-msg { margin-top: 16px; font-size: 16px; font-weight: 600; }
+
+  /* ===== SCENARIO ===== */
+  .scenario-card {
+    background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(0,212,255,0.05));
+    border: 1px solid var(--accent2);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .scenario-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--accent2);
+    margin-bottom: 12px;
+  }
+  .scenario-text { font-size: 15px; line-height: 1.8; color: #cbd5e1; }
+
+  /* ===== SAAS APPS GRID ===== */
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+
+  .app-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 14px;
+    text-align: center;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .app-item:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .app-emoji { font-size: 28px; margin-bottom: 8px; }
+  .app-name { font-size: 13px; font-weight: 600; color: #fff; }
+  .app-cat { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* ===== TIMELINE ===== */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+  .tl-item:nth-child(1) { animation-delay: 0.1s; }
+  .tl-item:nth-child(2) { animation-delay: 0.2s; }
+  .tl-item:nth-child(3) { animation-delay: 0.3s; }
+  .tl-item:nth-child(4) { animation-delay: 0.4s; }
+  .tl-item:nth-child(5) { animation-delay: 0.5s; }
+  .tl-item:nth-child(6) { animation-delay: 0.6s; }
+
+  .tl-dot {
+    position: absolute;
+    left: -28px;
+    top: 4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: var(--glow);
+  }
+  .tl-meeting {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+  .tl-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .tl-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* ===== RUBRIK TABLE ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    background: rgba(0,212,255,0.1);
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(42,58,85,0.5);
+    vertical-align: top;
+    color: #94a3b8;
+    line-height: 1.6;
+  }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* ===== INFO BOX ===== */
+  .info-box {
+    border-left: 3px solid var(--accent);
+    background: rgba(0,212,255,0.06);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.7;
+  }
+  .info-box strong { color: var(--accent); }
+
+  /* ===== FLIP CARDS ===== */
+  .flip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .flip-card {
+    height: 160px;
+    perspective: 800px;
+    cursor: pointer;
+  }
+  .flip-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+  }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .flip-front {
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+  .flip-back {
+    background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(124,58,237,0.15));
+    border: 1px solid var(--accent);
+    transform: rotateY(180deg);
+  }
+  .flip-emoji { font-size: 28px; margin-bottom: 8px; }
+  .flip-q { font-size: 12px; color: var(--muted); }
+  .flip-a { font-size: 12px; color: var(--text); line-height: 1.5; }
+  .flip-hint { font-size: 10px; color: var(--muted); margin-top: 8px; font-family: 'Space Mono', monospace; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== BTN ===== */
+  .btn {
+    padding: 10px 20px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    border-radius: 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .btn:hover { background: var(--accent); color: var(--bg); }
+
+  .section-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 32px;
+    border-top: 1px solid var(--border);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">SMK Kelas XII — Fase F</div>
+  <h1>Software as a Service</h1>
+  <p class="subtitle">Media Belajar Interaktif · Sistem Informasi, Jaringan & Aplikasi</p>
+</header>
+
+<nav>
+  <button class="tab active" onclick="showTab('materi')">📚 Materi</button>
+  <button class="tab" onclick="showTab('model')">☁️ Model Cloud</button>
+  <button class="tab" onclick="showTab('contoh')">🚀 Contoh SaaS</button>
+  <button class="tab" onclick="showTab('flashcard')">🃏 Flashcard</button>
+  <button class="tab" onclick="showTab('skenario')">🎯 Skenario</button>
+  <button class="tab" onclick="showTab('kuis')">🧠 Kuis</button>
+  <button class="tab" onclick="showTab('lkpd')">📝 LKPD</button>
+</nav>
+
+<!-- ===== MATERI ===== -->
+<section id="materi" class="active">
+  <div class="section-title">Apa itu SaaS?</div>
+  <p class="section-sub">Konsep dasar Software as a Service dan mengapa penting di era digital</p>
+
+  <div class="card">
+    <div class="card-label">Definisi</div>
+    <h2>Software as a Service (SaaS)</h2>
+    <p>SaaS adalah model layanan cloud di mana perangkat lunak diakses melalui internet tanpa perlu instalasi. Pengguna cukup membuka browser dan langsung menggunakan aplikasi — mulai dari email, spreadsheet, hingga CRM perusahaan.</p>
+    <div class="info-box" style="margin-top:16px">
+      <strong>Pemahaman Bermakna:</strong> SaaS bukan sekadar aplikasi "tanpa install", melainkan esensi dari efisiensi era digital yang memungkinkan kerja kolaboratif dari mana saja. Kamu bukan hanya pengguna — tapi calon profesional IT yang merekomendasikan solusi cloud terbaik!
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Karakteristik Utama</div>
+    <h2>5 Ciri Khas SaaS</h2>
+    <ul>
+      <li><strong style="color:#fff">Multi-tenancy</strong> — Satu infrastruktur melayani banyak pelanggan secara bersamaan</li>
+      <li><strong style="color:#fff">Aksesibilitas Universal</strong> — Dapat diakses dari perangkat apapun melalui browser</li>
+      <li><strong style="color:#fff">Model Berlangganan</strong> — Bayar per bulan/tahun, bukan beli lisensi selamanya</li>
+      <li><strong style="color:#fff">Update Otomatis</strong> — Fitur baru langsung tersedia tanpa upgrade manual</li>
+      <li><strong style="color:#fff">Skalabilitas</strong> — Kapasitas bisa ditambah/dikurangi sesuai kebutuhan</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Arsitektur</div>
+    <h2>Layer Arsitektur SaaS</h2>
+    <p style="margin-bottom:16px; color:#64748b">Hover pada setiap layer untuk memahami perannya</p>
+    <div class="layer-stack">
+      <div class="layer user" title="Pengguna mengakses via browser">
+        👤 Pengguna (User Interface)
+        <span class="layer-tag" style="background:rgba(16,185,129,0.2); color:#34d399">DIKELOLA VENDOR</span>
+      </div>
+      <div class="layer app" title="Logika aplikasi, fitur, business rules">
+        ⚙️ Logika Aplikasi (Application Layer)
+        <span class="layer-tag" style="background:rgba(0,212,255,0.2); color:#22d3ee">DIKELOLA VENDOR</span>
+      </div>
+      <div class="layer data" title="Database, penyimpanan, enkripsi data">
+        🗄️ Data & Database
+        <span class="layer-tag" style="background:rgba(124,58,237,0.2); color:#a78bfa">DIKELOLA VENDOR</span>
+      </div>
+      <div class="layer runtime" title="OS, middleware, runtime environment">
+        🖥️ Runtime & Middleware
+        <span class="layer-tag" style="background:rgba(245,158,11,0.2); color:#fbbf24">DIKELOLA VENDOR</span>
+      </div>
+      <div class="layer infra" title="Server fisik, jaringan, datacenter">
+        🏗️ Infrastruktur & Jaringan
+        <span class="layer-tag" style="background:rgba(239,68,68,0.2); color:#f87171">DIKELOLA VENDOR</span>
+      </div>
+    </div>
+    <p style="color:#64748b; font-size:13px">✅ Dengan SaaS, <strong style="color:#10b981">semua layer</strong> dikelola oleh vendor — kamu hanya perlu fokus menggunakan aplikasinya.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Keuntungan & Keterbatasan</div>
+    <h2>Analisis SaaS</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:12px">
+      <div>
+        <p style="color:#10b981; font-weight:700; margin-bottom:8px">✅ Keuntungan</p>
+        <ul>
+          <li>Tidak butuh server fisik</li>
+          <li>Deploy cepat (jam, bukan bulan)</li>
+          <li>Biaya lebih terprediksi</li>
+          <li>Akses dari mana saja</li>
+          <li>Maintenance ditangani vendor</li>
+        </ul>
+      </div>
+      <div>
+        <p style="color:#ef4444; font-weight:700; margin-bottom:8px">❌ Keterbatasan</p>
+        <ul>
+          <li>Bergantung koneksi internet</li>
+          <li>Kustomisasi lebih terbatas</li>
+          <li>Data di server vendor (privasi)</li>
+          <li>Biaya jangka panjang bisa tinggi</li>
+          <li>Vendor lock-in</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MODEL CLOUD ===== -->
+<section id="model">
+  <div class="section-title">Tiga Model Cloud</div>
+  <p class="section-sub">Klik kartu untuk melihat penjelasan detail masing-masing model</p>
+
+  <div class="compare-grid">
+    <div class="model-card iaas" onclick="selectModel('iaas')">
+      <div class="model-icon">🏗️</div>
+      <div class="model-name" style="color:#f59e0b">IaaS</div>
+      <div class="model-desc">Infrastructure as a Service</div>
+    </div>
+    <div class="model-card paas" onclick="selectModel('paas')">
+      <div class="model-icon">🛠️</div>
+      <div class="model-name" style="color:#7c3aed">PaaS</div>
+      <div class="model-desc">Platform as a Service</div>
+    </div>
+    <div class="model-card saas" onclick="selectModel('saas')">
+      <div class="model-icon">☁️</div>
+      <div class="model-name" style="color:#10b981">SaaS</div>
+      <div class="model-desc">Software as a Service</div>
+    </div>
+  </div>
+
+  <div id="model-detail" class="card" style="display:none">
+    <div id="model-content"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Perbandingan</div>
+    <h2>Siapa Mengelola Apa?</h2>
+    <div style="overflow-x:auto; margin-top:16px">
+      <table>
+        <thead>
+          <tr>
+            <th>Komponen</th>
+            <th>On-Premise</th>
+            <th style="color:#f59e0b">IaaS</th>
+            <th style="color:#7c3aed">PaaS</th>
+            <th style="color:#10b981">SaaS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Aplikasi</td><td>Kamu</td><td>Kamu</td><td>Kamu</td><td style="color:#10b981">Vendor ✓</td></tr>
+          <tr><td>Data</td><td>Kamu</td><td>Kamu</td><td>Kamu</td><td style="color:#10b981">Vendor ✓</td></tr>
+          <tr><td>Runtime</td><td>Kamu</td><td>Kamu</td><td style="color:#7c3aed">Vendor ✓</td><td style="color:#10b981">Vendor ✓</td></tr>
+          <tr><td>Middleware</td><td>Kamu</td><td>Kamu</td><td style="color:#7c3aed">Vendor ✓</td><td style="color:#10b981">Vendor ✓</td></tr>
+          <tr><td>OS</td><td>Kamu</td><td>Kamu</td><td style="color:#7c3aed">Vendor ✓</td><td style="color:#10b981">Vendor ✓</td></tr>
+          <tr><td>Virtualisasi</td><td>Kamu</td><td style="color:#f59e0b">Vendor ✓</td><td style="color:#7c3aed">Vendor ✓</td><td style="color:#10b981">Vendor ✓</td></tr>
+          <tr><td>Server</td><td>Kamu</td><td style="color:#f59e0b">Vendor ✓</td><td style="color:#7c3aed">Vendor ✓</td><td style="color:#10b981">Vendor ✓</td></tr>
+          <tr><td>Jaringan</td><td>Kamu</td><td style="color:#f59e0b">Vendor ✓</td><td style="color:#7c3aed">Vendor ✓</td><td style="color:#10b981">Vendor ✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTOH SAAS ===== -->
+<section id="contoh">
+  <div class="section-title">Ekosistem SaaS</div>
+  <p class="section-sub">Aplikasi SaaS yang mungkin sudah kamu pakai sehari-hari</p>
+
+  <div class="apps-grid">
+    <div class="app-item"><div class="app-emoji">📧</div><div class="app-name">Gmail</div><div class="app-cat">Email & Komunikasi</div></div>
+    <div class="app-item"><div class="app-emoji">📁</div><div class="app-name">Google Drive</div><div class="app-cat">Penyimpanan Cloud</div></div>
+    <div class="app-item"><div class="app-emoji">📊</div><div class="app-name">Google Sheets</div><div class="app-cat">Spreadsheet Online</div></div>
+    <div class="app-item"><div class="app-emoji">🤝</div><div class="app-name">Zoom</div><div class="app-cat">Video Conference</div></div>
+    <div class="app-item"><div class="app-emoji">📋</div><div class="app-name">Trello</div><div class="app-cat">Manajemen Proyek</div></div>
+    <div class="app-item"><div class="app-emoji">💬</div><div class="app-name">Slack</div><div class="app-cat">Team Messaging</div></div>
+    <div class="app-item"><div class="app-emoji">🎨</div><div class="app-name">Canva</div><div class="app-cat">Desain Grafis</div></div>
+    <div class="app-item"><div class="app-emoji">📝</div><div class="app-name">Notion</div><div class="app-cat">Produktivitas</div></div>
+    <div class="app-item"><div class="app-emoji">📈</div><div class="app-name">Salesforce</div><div class="app-cat">CRM Enterprise</div></div>
+    <div class="app-item"><div class="app-emoji">🏢</div><div class="app-name">Office 365</div><div class="app-cat">Produktivitas Office</div></div>
+    <div class="app-item"><div class="app-emoji">🛒</div><div class="app-name">Shopify</div><div class="app-cat">E-Commerce</div></div>
+    <div class="app-item"><div class="app-emoji">🔐</div><div class="app-name">1Password</div><div class="app-cat">Password Manager</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Studi Kasus Nyata</div>
+    <h2>Transformasi Digital dengan SaaS</h2>
+    <p>Sebuah startup dengan 20 karyawan membutuhkan sistem email, penyimpanan, dan kolaborasi dokumen. Bandingkan dua opsi:</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px">
+      <div style="background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.3); border-radius:10px; padding:16px">
+        <p style="color:#ef4444; font-weight:700; margin-bottom:10px">🏗️ On-Premise</p>
+        <ul style="list-style:none; font-size:13px; color:#94a3b8; line-height:2">
+          <li>• Beli server Rp 80 juta</li>
+          <li>• Instalasi 2–4 minggu</li>
+          <li>• IT Admin fulltime</li>
+          <li>• Maintenance berkala</li>
+          <li>• Tidak bisa remote</li>
+        </ul>
+      </div>
+      <div style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.3); border-radius:10px; padding:16px">
+        <p style="color:#10b981; font-weight:700; margin-bottom:10px">☁️ SaaS (Google Workspace)</p>
+        <ul style="list-style:none; font-size:13px; color:#94a3b8; line-height:2">
+          <li>• Rp 140rb/user/bulan</li>
+          <li>• Aktif dalam 1 jam</li>
+          <li>• Zero maintenance</li>
+          <li>• Update otomatis</li>
+          <li>• Akses dari mana saja</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FLASHCARD ===== -->
+<section id="flashcard">
+  <div class="section-title">Flashcard Konsep</div>
+  <p class="section-sub">Klik kartu untuk membalik dan lihat jawabannya</p>
+
+  <div class="flip-grid">
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front"><div class="flip-emoji">☁️</div><div class="flip-q">Apa kepanjangan SaaS?</div><div class="flip-hint">klik untuk jawaban</div></div>
+        <div class="flip-back"><div class="flip-a"><strong>Software as a Service</strong> — Layanan perangkat lunak berbasis cloud yang diakses via internet.</div></div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front"><div class="flip-emoji">🏢</div><div class="flip-q">Apa itu Multi-tenancy?</div><div class="flip-hint">klik untuk jawaban</div></div>
+        <div class="flip-back"><div class="flip-a">Satu infrastruktur digunakan oleh <strong>banyak pelanggan</strong> (tenant) secara bersamaan dengan data yang terisolasi.</div></div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front"><div class="flip-emoji">🔄</div><div class="flip-q">Perbedaan IaaS, PaaS, SaaS?</div><div class="flip-hint">klik untuk jawaban</div></div>
+        <div class="flip-back"><div class="flip-a"><strong>IaaS</strong> = Infrastruktur. <strong>PaaS</strong> = Platform dev. <strong>SaaS</strong> = Aplikasi siap pakai. Semakin ke SaaS, semakin banyak dikelola vendor.</div></div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front"><div class="flip-emoji">📡</div><div class="flip-q">Apa itu API dalam konteks SaaS?</div><div class="flip-hint">klik untuk jawaban</div></div>
+        <div class="flip-back"><div class="flip-a"><strong>Application Programming Interface</strong> — Jembatan yang memungkinkan dua aplikasi SaaS berbeda saling berkomunikasi dan berbagi data.</div></div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front"><div class="flip-emoji">🔒</div><div class="flip-q">Apa risiko terbesar SaaS?</div><div class="flip-hint">klik untuk jawaban</div></div>
+        <div class="flip-back"><div class="flip-a"><strong>Vendor lock-in</strong> dan <strong>ketergantungan internet</strong>. Juga kekhawatiran privasi karena data tersimpan di server vendor.</div></div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front"><div class="flip-emoji">💰</div><div class="flip-q">Model bisnis SaaS?</div><div class="flip-hint">klik untuk jawaban</div></div>
+        <div class="flip-back"><div class="flip-a"><strong>Subscription (berlangganan)</strong> — Bayar per bulan atau per tahun berdasarkan jumlah pengguna atau fitur yang digunakan.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKENARIO ===== -->
+<section id="skenario">
+  <div class="section-title">Skenario Pertanyaan Pemantik</div>
+  <p class="section-sub">Gunakan skenario ini sebagai bahan diskusi kelompok di kelas</p>
+
+  <div class="scenario-card">
+    <div class="scenario-title">🧩 SKENARIO 1 — Startup Problem</div>
+    <div class="scenario-text">"Bayangkan sebuah startup dengan <strong>20 karyawan</strong> membutuhkan sistem email, penyimpanan data, dan kolaborasi dokumen — namun <strong>tidak memiliki anggaran untuk server fisik</strong>. Sebagai IT Consultant, solusi apa yang paling efisien dan mengapa?"</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-title">🧩 SKENARIO 2 — Efisiensi Operasional</div>
+    <div class="scenario-text">"Sebuah perusahaan manufaktur menggunakan sistem ERP on-premise yang sudah 10 tahun. Biaya perawatan terus meningkat dan tim IT kewalahan. <strong>Mengapa SaaS dianggap lebih menguntungkan secara operasional</strong> dibandingkan mempertahankan sistem lama?"</div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-title">🧩 SKENARIO 3 — Keamanan Data</div>
+    <div class="scenario-text">"Seorang CEO bertanya: 'Kalau data perusahaan kita ada di server orang lain, <strong>seberapa amannya?</strong>' Jelaskan bagaimana vendor SaaS menjaga keamanan data dan apa yang harus diperiksa sebelum memilih provider SaaS."</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Jadwal Pembelajaran</div>
+    <h2>6 Pertemuan — Alur Belajar</h2>
+    <div class="timeline" style="margin-top:20px">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-meeting">PERTEMUAN 1 & 2</div>
+        <div class="tl-title">Fondasi Cloud Computing</div>
+        <div class="tl-desc">Mengenal konsep IaaS, PaaS, SaaS. Diskusi pertanyaan pemantik. Pre-test diagnostik via Quizizz.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent2)"></div>
+        <div class="tl-meeting">PERTEMUAN 3</div>
+        <div class="tl-title">Investigasi Masalah (LKPD Fase 1)</div>
+        <div class="tl-desc">Menerima "Amplop Misi" berisi studi kasus organisasi. Kelompok menganalisis kebutuhan dan mengidentifikasi solusi SaaS.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent2)"></div>
+        <div class="tl-meeting">PERTEMUAN 4 & 5</div>
+        <div class="tl-title">Eksplorasi & Perencanaan (LKPD Fase 2 & 3)</div>
+        <div class="tl-desc">Menyusun langkah implementasi SaaS secara prosedural. Analisis biaya vs efisiensi On-Premise vs SaaS.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent3)"></div>
+        <div class="tl-meeting">PERTEMUAN 6</div>
+        <div class="tl-title">Pitching IT Consultant</div>
+        <div class="tl-desc">Presentasi solusi kepada "klien" (guru & kelas). Sesi tanya jawab kritis. Post-test sumatif.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KUIS ===== -->
+<section id="kuis">
+  <div class="section-title">Mini Kuis SaaS</div>
+  <p class="section-sub">Uji pemahamanmu! 8 soal pilihan ganda seputar konsep SaaS</p>
+
+  <div class="quiz-container">
+    <div class="quiz-progress" id="quiz-progress"></div>
+
+    <div class="question-card active" data-q="0">
+      <div class="q-number">SOAL 01 / 08</div>
+      <div class="q-text">Apa yang membedakan SaaS dari model layanan cloud lainnya (IaaS dan PaaS)?</div>
+      <div class="options">
+        <button class="option" onclick="answer(this, false, 0)">A. SaaS menyediakan infrastruktur virtual kepada pengguna</button>
+        <button class="option" onclick="answer(this, false, 0)">B. SaaS hanya dapat diakses dari komputer desktop</button>
+        <button class="option" onclick="answer(this, true, 0)">C. SaaS menyediakan aplikasi siap pakai yang dikelola sepenuhnya oleh vendor</button>
+        <button class="option" onclick="answer(this, false, 0)">D. SaaS mengharuskan pengguna menginstall software secara lokal</button>
+      </div>
+      <div class="feedback"></div>
+      <button class="btn-next" onclick="nextQ(1)">SOAL BERIKUTNYA →</button>
+    </div>
+
+    <div class="question-card" data-q="1">
+      <div class="q-number">SOAL 02 / 08</div>
+      <div class="q-text">Sebuah startup menggunakan Google Workspace untuk email dan dokumen bersama. Ini adalah contoh dari...</div>
+      <div class="options">
+        <button class="option" onclick="answer(this, false, 1)">A. Infrastructure as a Service</button>
+        <button class="option" onclick="answer(this, false, 1)">B. Platform as a Service</button>
+        <button class="option" onclick="answer(this, true, 1)">C. Software as a Service</button>
+        <button class="option" onclick="answer(this, false, 1)">D. On-Premise Solution</button>
+      </div>
+      <div class="feedback"></div>
+      <button class="btn-next" onclick="nextQ(2)">SOAL BERIKUTNYA →</button>
+    </div>
+
+    <div class="question-card" data-q="2">
+      <div class="q-number">SOAL 03 / 08</div>
+      <div class="q-text">Konsep "multi-tenancy" dalam SaaS berarti...</div>
+      <div class="options">
+        <button class="option" onclick="answer(this, true, 2)">A. Satu infrastruktur melayani banyak pelanggan secara bersamaan dengan data terisolasi</button>
+        <button class="option" onclick="answer(this, false, 2)">B. Setiap pelanggan memiliki server fisik tersendiri</button>
+        <button class="option" onclick="answer(this, false, 2)">C. Software hanya bisa digunakan oleh satu pengguna dalam satu waktu</button>
+        <button class="option" onclick="answer(this, false, 2)">D. Data semua pengguna digabung dan bisa diakses bersama</button>
+      </div>
+      <div class="feedback"></div>
+      <button class="btn-next" onclick="nextQ(3)">SOAL BERIKUTNYA →</button>
+    </div>
+
+    <div class="question-card" data-q="3">
+      <div class="q-number">SOAL 04 / 08</div>
+      <div class="q-text">Manakah yang merupakan KETERBATASAN dari SaaS dibandingkan On-Premise?</div>
+      <div class="options">
+        <button class="option" onclick="answer(this, false, 3)">A. Biaya awal yang lebih tinggi</button>
+        <button class="option" onclick="answer(this, false, 3)">B. Memerlukan tim IT yang besar untuk maintenance</button>
+        <button class="option" onclick="answer(this, true, 3)">C. Ketergantungan pada koneksi internet dan vendor</button>
+        <button class="option" onclick="answer(this, false, 3)">D. Tidak dapat diakses dari perangkat mobile</button>
+      </div>
+      <div class="feedback"></div>
+      <button class="btn-next" onclick="nextQ(4)">SOAL BERIKUTNYA →</button>
+    </div>
+
+    <div class="question-card" data-q="4">
+      <div class="q-number">SOAL 05 / 08</div>
+      <div class="q-text">Dalam arsitektur SaaS, lapisan mana yang DIKELOLA OLEH PENGGUNA?</div>
+      <div class="options">
+        <button class="option" onclick="answer(this, false, 4)">A. Server dan jaringan fisik</button>
+        <button class="option" onclick="answer(this, false, 4)">B. Database dan penyimpanan data</button>
+        <button class="option" onclick="answer(this, true, 4)">C. Tidak ada — semua dikelola vendor</button>
+        <button class="option" onclick="answer(this, false, 4)">D. Sistem operasi dan middleware</button>
+      </div>
+      <div class="feedback"></div>
+      <button class="btn-next" onclick="nextQ(5)">SOAL BERIKUTNYA →</button>
+    </div>
+
+    <div class="question-card" data-q="5">
+      <div class="q-number">SOAL 06 / 08</div>
+      <div class="q-text">Model bisnis SaaS umumnya menggunakan sistem pembayaran...</div>
+      <div class="options">
+        <button class="option" onclick="answer(this, false, 5)">A. Beli putus satu kali untuk selamanya</button>
+        <button class="option" onclick="answer(this, true, 5)">B. Berlangganan (subscription) per bulan atau per tahun</button>
+        <button class="option" onclick="answer(this, false, 5)">C. Bayar per fitur yang digunakan satu kali</button>
+        <button class="option" onclick="answer(this, false, 5)">D. Gratis sepenuhnya tanpa biaya apapun</button>
+      </div>
+      <div class="feedback"></div>
+      <button class="btn-next" onclick="nextQ(6)">SOAL BERIKUTNYA →</button>
+    </div>
+
+    <div class="question-card" data-q="6">
+      <div class="q-number">SOAL 07 / 08</div>
+      <div class="q-text">Sebuah developer ingin membangun aplikasi web tanpa mengelola infrastruktur server. Model cloud yang paling tepat adalah...</div>
+      <div class="options">
+        <button class="option" onclick="answer(this, false, 6)">A. SaaS — karena langsung bisa deploy aplikasi</button>
+        <button class="option" onclick="answer(this, true, 6)">B. PaaS — karena menyediakan platform development tanpa kelola server</button>
+        <button class="option" onclick="answer(this, false, 6)">C. IaaS — karena memberikan kontrol penuh infrastruktur</button>
+        <button class="option" onclick="answer(this, false, 6)">D. On-Premise — karena lebih murah untuk developer</button>
+      </div>
+      <div class="feedback"></div>
+      <button class="btn-next" onclick="nextQ(7)">SOAL BERIKUTNYA →</button>
+    </div>
+
+    <div class="question-card" data-q="7">
+      <div class="q-number">SOAL 08 / 08</div>
+      <div class="q-text">Aplikasi manakah yang BUKAN termasuk contoh SaaS?</div>
+      <div class="options">
+        <button class="option" onclick="answer(this, false, 7)">A. Gmail</button>
+        <button class="option" onclick="answer(this, false, 7)">B. Canva</button>
+        <button class="option" onclick="answer(this, true, 7)">C. Microsoft Word yang diinstall di laptop</button>
+        <button class="option" onclick="answer(this, false, 7)">D. Zoom</button>
+      </div>
+      <div class="feedback"></div>
+      <button class="btn-next" onclick="showScore()">LIHAT HASIL →</button>
+    </div>
+
+    <div class="score-board" id="score-board">
+      <div class="score-number" id="final-score">0/8</div>
+      <div class="score-label">Skor Kuis SaaS</div>
+      <div class="score-msg" id="score-msg"></div>
+      <br><br>
+      <button class="btn" onclick="resetQuiz()">COBA LAGI</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LKPD ===== -->
+<section id="lkpd">
+  <div class="section-title">LKPD — SaaS Solution Challenge</div>
+  <p class="section-sub">Lembar Kerja Peserta Didik interaktif sesuai modul ajar</p>
+
+  <div class="card" style="border-color: var(--accent2)">
+    <div class="card-label">Identitas</div>
+    <h2>Data Kelompok</h2>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:14px">
+      <div>
+        <label style="font-size:12px; color:var(--muted); font-family:'Space Mono',monospace">NAMA KELOMPOK</label>
+        <input type="text" placeholder="Isi nama kelompok..." style="width:100%; background:var(--surface); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:6px; margin-top:6px; font-family:'Sora',sans-serif; font-size:14px">
+      </div>
+      <div>
+        <label style="font-size:12px; color:var(--muted); font-family:'Space Mono',monospace">STUDI KASUS YANG DIPILIH</label>
+        <select style="width:100%; background:var(--surface); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:6px; margin-top:6px; font-family:'Sora',sans-serif; font-size:14px">
+          <option value="">-- Pilih studi kasus --</option>
+          <option>Startup 20 karyawan butuh sistem email & storage</option>
+          <option>Sekolah SMK butuh sistem absensi digital</option>
+          <option>UMKM ingin buka toko online</option>
+          <option>Klinik kesehatan butuh rekam medis digital</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Fase 1</div>
+    <h2>🔍 Investigasi Masalah</h2>
+    <div style="display:flex; flex-direction:column; gap:16px; margin-top:16px">
+      <div>
+        <label style="font-size:12px; color:var(--muted); font-family:'Space Mono',monospace">MASALAH UTAMA YANG DIHADAPI ORGANISASI</label>
+        <textarea placeholder="Tuliskan analisis masalah utama dari studi kasus kalian..." style="width:100%; background:var(--surface); border:1px solid var(--border); color:var(--text); padding:12px 14px; border-radius:6px; margin-top:6px; font-family:'Sora',sans-serif; font-size:14px; min-height:80px; resize:vertical; line-height:1.6"></textarea>
+      </div>
+      <div>
+        <label style="font-size:12px; color:var(--muted); font-family:'Space Mono',monospace; display:block; margin-bottom:10px">OPSI SOLUSI SaaS (Minimal 3)</label>
+        <div style="display:flex; flex-direction:column; gap:8px">
+          <input type="text" placeholder="Opsi 1: contoh Google Workspace untuk..." style="background:var(--surface); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:6px; font-family:'Sora',sans-serif; font-size:14px">
+          <input type="text" placeholder="Opsi 2: ..." style="background:var(--surface); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:6px; font-family:'Sora',sans-serif; font-size:14px">
+          <input type="text" placeholder="Opsi 3: ..." style="background:var(--surface); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:6px; font-family:'Sora',sans-serif; font-size:14px">
+          <input type="text" placeholder="Opsi 4 (opsional): ..." style="background:var(--surface); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:6px; font-family:'Sora',sans-serif; font-size:14px">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Fase 2</div>
+    <h2>🗺️ Perencanaan & Solusi Prosedural</h2>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:16px">Pilih satu SaaS terbaik dan susun langkah implementasinya:</p>
+    <div style="display:flex; flex-direction:column; gap:12px">
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px">
+        <div style="font-family:'Space Mono',monospace; font-size:11px; color:var(--accent); margin-bottom:8px">LANGKAH 1 — PERSIAPAN</div>
+        <textarea placeholder="Contoh: Mendaftar akun, memilih paket berlangganan, mengundang anggota tim..." style="width:100%; background:transparent; border:none; color:var(--text); font-family:'Sora',sans-serif; font-size:14px; min-height:60px; resize:vertical; line-height:1.6; outline:none"></textarea>
+      </div>
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px">
+        <div style="font-family:'Space Mono',monospace; font-size:11px; color:var(--accent2); margin-bottom:8px">LANGKAH 2 — KONFIGURASI</div>
+        <textarea placeholder="Contoh: Mengatur role pengguna, konfigurasi keamanan, setup domain email..." style="width:100%; background:transparent; border:none; color:var(--text); font-family:'Sora',sans-serif; font-size:14px; min-height:60px; resize:vertical; line-height:1.6; outline:none"></textarea>
+      </div>
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px">
+        <div style="font-family:'Space Mono',monospace; font-size:11px; color:var(--accent3); margin-bottom:8px">LANGKAH 3 — INTEGRASI</div>
+        <textarea placeholder="Contoh: Menghubungkan dengan aplikasi lain via API, migrasi data dari sistem lama..." style="width:100%; background:transparent; border:none; color:var(--text); font-family:'Sora',sans-serif; font-size:14px; min-height:60px; resize:vertical; line-height:1.6; outline:none"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Fase 3</div>
+    <h2>💰 Analisis Biaya & Efisiensi</h2>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:16px">Bandingkan On-Premise vs SaaS yang kamu pilih:</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+      <div>
+        <label style="font-size:12px; color:#ef4444; font-family:'Space Mono',monospace">KEUNTUNGAN SaaS</label>
+        <textarea placeholder="Tuliskan keunggulan SaaS untuk kasus ini..." style="width:100%; background:var(--surface); border:1px solid rgba(239,68,68,0.3); color:var(--text); padding:10px; border-radius:6px; margin-top:8px; font-family:'Sora',sans-serif; font-size:13px; min-height:100px; resize:vertical; line-height:1.6"></textarea>
+      </div>
+      <div>
+        <label style="font-size:12px; color:#10b981; font-family:'Space Mono',monospace">ESTIMASI EFISIENSI</label>
+        <textarea placeholder="Estimasi waktu deploy, penghematan biaya, dll..." style="width:100%; background:var(--surface); border:1px solid rgba(16,185,129,0.3); color:var(--text); padding:10px; border-radius:6px; margin-top:8px; font-family:'Sora',sans-serif; font-size:13px; min-height:100px; resize:vertical; line-height:1.6"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Rubrik Penilaian</div>
+    <h2>📊 Kriteria Penilaian</h2>
+    <table style="margin-top:16px">
+      <thead>
+        <tr>
+          <th>Aspek</th>
+          <th>Skor (1–4)</th>
+          <th>Indikator</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:#fff">Ketepatan Solusi</strong></td>
+          <td><span style="color:#10b981">__/4</span></td>
+          <td>Solusi SaaS sesuai dengan masalah di studi kasus</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#fff">Logika Prosedural</strong></td>
+          <td><span style="color:#10b981">__/4</span></td>
+          <td>Langkah konfigurasi & integrasi ditulis urut dan masuk akal</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#fff">Analisis Efisiensi</strong></td>
+          <td><span style="color:#10b981">__/4</span></td>
+          <td>Mampu menjelaskan perbandingan biaya/waktu dengan logis</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#fff">Kerjasama Tim</strong></td>
+          <td><span style="color:#10b981">__/4</span></td>
+          <td>Pembagian tugas dalam kelompok terlihat jelas (Mandiri & Gotong Royong)</td>
+        </tr>
+        <tr style="background:rgba(0,212,255,0.05)">
+          <td><strong style="color:#00d4ff">TOTAL</strong></td>
+          <td><strong style="color:#00d4ff">__/16</strong></td>
+          <td style="color:#64748b">× 6.25 = Nilai akhir (max 100)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <span style="color:var(--accent)">■</span> Media Belajar SaaS · SMK Kelas XII Fase F · Tahun Ajaran 2025/2026
+</footer>
+
+<script>
+// ===== TAB NAVIGATION =====
+function showTab(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const tabs = document.querySelectorAll('.tab');
+  const labels = ['materi','model','contoh','flashcard','skenario','kuis','lkpd'];
+  tabs[labels.indexOf(id)].classList.add('active');
+}
+
+// ===== MODEL CLOUD =====
+const modelData = {
+  iaas: {
+    color: '#f59e0b',
+    icon: '🏗️',
+    name: 'Infrastructure as a Service (IaaS)',
+    desc: 'Menyediakan infrastruktur komputasi virtual — server, storage, dan jaringan. Pengguna mengelola OS ke atas, vendor mengelola hardware.',
+    examples: 'Amazon EC2, Google Compute Engine, Microsoft Azure VM',
+    who: 'Developer & System Admin yang butuh kontrol penuh atas server'
+  },
+  paas: {
+    color: '#7c3aed',
+    icon: '🛠️',
+    name: 'Platform as a Service (PaaS)',
+    desc: 'Menyediakan platform lengkap untuk membangun, menjalankan, dan mengelola aplikasi tanpa perlu khawatir soal infrastruktur.',
+    examples: 'Google App Engine, Heroku, Firebase, Vercel',
+    who: 'Developer yang ingin fokus coding tanpa kelola server'
+  },
+  saas: {
+    color: '#10b981',
+    icon: '☁️',
+    name: 'Software as a Service (SaaS)',
+    desc: 'Aplikasi siap pakai yang diakses via internet. Semua pengelolaan (server, database, aplikasi) ada di sisi vendor.',
+    examples: 'Gmail, Google Drive, Zoom, Canva, Salesforce, Shopify',
+    who: 'End user & bisnis yang butuh solusi langsung pakai'
+  }
+};
+
+function selectModel(type) {
+  document.querySelectorAll('.model-card').forEach(c => c.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+  const d = modelData[type];
+  document.getElementById('model-content').innerHTML = `
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px">
+      <span style="font-size:32px">${d.icon}</span>
+      <div>
+        <div class="card-label" style="color:${d.color}">${type.toUpperCase()}</div>
+        <h2 style="color:${d.color}">${d.name}</h2>
+      </div>
+    </div>
+    <p style="font-size:15px; line-height:1.8; color:#94a3b8; margin-bottom:16px">${d.desc}</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+      <div style="background:rgba(255,255,255,0.03); border-radius:8px; padding:14px">
+        <div style="font-family:'Space Mono',monospace; font-size:10px; color:${d.color}; margin-bottom:8px">CONTOH LAYANAN</div>
+        <p style="font-size:13px; color:#cbd5e1">${d.examples}</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.03); border-radius:8px; padding:14px">
+        <div style="font-family:'Space Mono',monospace; font-size:10px; color:${d.color}; margin-bottom:8px">COCOK UNTUK</div>
+        <p style="font-size:13px; color:#cbd5e1">${d.who}</p>
+      </div>
+    </div>
+  `;
+  document.getElementById('model-detail').style.display = 'block';
+}
+
+// ===== QUIZ =====
+let scores = [];
+let totalQuestions = 8;
+
+const feedbacks = [
+  'Benar! SaaS menyediakan aplikasi siap pakai yang dikelola sepenuhnya oleh vendor — pengguna hanya butuh browser.',
+  'Tepat! Google Workspace (Gmail, Drive, Docs) adalah contoh klasik SaaS yang paling banyak digunakan.',
+  'Benar! Multi-tenancy = satu infrastruktur, banyak pelanggan, data masing-masing tetap terisolasi dan aman.',
+  'Benar! Ketergantungan internet dan risiko vendor lock-in adalah keterbatasan utama SaaS.',
+  'Tepat! Dalam SaaS, semua lapisan (dari hardware hingga aplikasi) dikelola oleh vendor cloud.',
+  'Benar! Model berlangganan (subscription) memungkinkan bisnis memprediksi biaya IT dengan lebih mudah.',
+  'Tepat! PaaS cocok untuk developer — platform sudah tersedia, tinggal fokus menulis kode aplikasinya.',
+  'Benar! Microsoft Word yang diinstall di laptop adalah software lokal (on-premise), bukan SaaS. Office 365 berbasis web adalah SaaS.'
+];
+
+function answer(btn, isCorrect, qIndex) {
+  const card = btn.closest('.question-card');
+  if (card.querySelector('.option.correct') || card.querySelector('.option.wrong')) return;
+
+  const feedback = card.querySelector('.feedback');
+  const nextBtn = card.querySelector('.btn-next');
+
+  card.querySelectorAll('.option').forEach(o => o.disabled = true);
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    feedback.textContent = '✅ ' + feedbacks[qIndex];
+    feedback.className = 'feedback show correct-fb';
+    scores[qIndex] = 1;
+  } else {
+    btn.classList.add('wrong');
+    feedback.textContent = '❌ ' + feedbacks[qIndex];
+    feedback.className = 'feedback show wrong-fb';
+    scores[qIndex] = 0;
+    // Show correct
+    card.querySelectorAll('.option').forEach(o => {
+      if (o.onclick.toString().includes('true')) o.classList.add('correct');
+    });
+  }
+
+  nextBtn.classList.add('show');
+  updateProgress(qIndex);
+}
+
+function nextQ(next) {
+  document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
+  if (next < totalQuestions) {
+    document.querySelector(`[data-q="${next}"]`).classList.add('active');
+    updateProgress(next - 1);
+  }
+}
+
+function showScore() {
+  document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
+  const total = scores.filter(s => s === 1).length;
+  const board = document.getElementById('score-board');
+  board.classList.add('show');
+  document.getElementById('final-score').textContent = total + '/8';
+
+  let msg, color;
+  if (total >= 7) { msg = '🏆 Luar biasa! Kamu sudah sangat paham konsep SaaS!'; color = '#10b981'; }
+  else if (total >= 5) { msg = '👍 Bagus! Tinggal sedikit lagi untuk menguasai semua konsep.'; color = '#f59e0b'; }
+  else { msg = '📚 Jangan menyerah! Baca materi lagi dan coba sekali lagi.'; color = '#ef4444'; }
+
+  const msgEl = document.getElementById('score-msg');
+  msgEl.textContent = msg;
+  msgEl.style.color = color;
+
+  // full progress
+  document.querySelectorAll('.progress-dot').forEach(d => {
+    d.classList.remove('current');
+    d.classList.add('done');
+  });
+}
+
+function updateProgress(current) {
+  const dots = document.querySelectorAll('.progress-dot');
+  dots.forEach((d, i) => {
+    d.classList.remove('done', 'current');
+    if (i < current) d.classList.add('done');
+    else if (i === current) d.classList.add('current');
+  });
+}
+
+function resetQuiz() {
+  scores = [];
+  document.getElementById('score-board').classList.remove('show');
+  document.querySelectorAll('.question-card').forEach((card, i) => {
+    card.classList.remove('active');
+    card.querySelectorAll('.option').forEach(o => {
+      o.classList.remove('correct','wrong');
+      o.disabled = false;
+    });
+    card.querySelector('.feedback').className = 'feedback';
+    card.querySelector('.btn-next').classList.remove('show');
+  });
+  document.querySelector('[data-q="0"]').classList.add('active');
+  initProgress();
+}
+
+function initProgress() {
+  const prog = document.getElementById('quiz-progress');
+  prog.innerHTML = '';
+  for (let i = 0; i < totalQuestions; i++) {
+    const d = document.createElement('div');
+    d.className = 'progress-dot' + (i === 0 ? ' current' : '');
+    prog.appendChild(d);
+  }
+}
+
+initProgress();
+</script>
+</body>
+</html>
