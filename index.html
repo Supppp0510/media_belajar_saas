@@ -3,1346 +3,508 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Media Belajar SaaS — SMK Kelas XII</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
+<title>Media Ajar SaaS — PjBL SMK XII</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0a0e1a;
-    --surface: #111827;
-    --card: #1a2235;
-    --border: #2a3a55;
-    --accent: #00d4ff;
-    --accent2: #7c3aed;
-    --accent3: #10b981;
-    --warn: #f59e0b;
-    --danger: #ef4444;
-    --text: #e2e8f0;
-    --muted: #64748b;
-    --glow: 0 0 20px rgba(0,212,255,0.3);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Sora', sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* Background grid effect */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* ===== HEADER ===== */
-  header {
-    position: relative;
-    z-index: 10;
-    padding: 60px 24px 40px;
-    text-align: center;
-    background: linear-gradient(180deg, rgba(0,212,255,0.05) 0%, transparent 100%);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .badge {
-    display: inline-block;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    padding: 4px 14px;
-    border-radius: 2px;
-    margin-bottom: 16px;
-    text-transform: uppercase;
-    opacity: 0;
-    animation: fadeUp 0.6s ease forwards;
-  }
-
-  h1 {
-    font-size: clamp(28px, 5vw, 56px);
-    font-weight: 800;
-    line-height: 1.1;
-    background: linear-gradient(135deg, #fff 40%, var(--accent));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 12px;
-    opacity: 0;
-    animation: fadeUp 0.6s 0.1s ease forwards;
-  }
-
-  .subtitle {
-    color: var(--muted);
-    font-size: 15px;
-    opacity: 0;
-    animation: fadeUp 0.6s 0.2s ease forwards;
-  }
-
-  /* ===== NAV TABS ===== */
-  nav {
-    display: flex;
-    gap: 0;
-    padding: 0 24px;
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    background: rgba(10,14,26,0.95);
-    backdrop-filter: blur(12px);
-    z-index: 100;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  nav::-webkit-scrollbar { display: none; }
-
-  .tab {
-    padding: 16px 20px;
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 1px;
-    color: var(--muted);
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    white-space: nowrap;
-    transition: all 0.2s;
-    text-transform: uppercase;
-    background: none;
-    border-top: none;
-    border-left: none;
-    border-right: none;
-  }
-
-  .tab:hover { color: var(--text); }
-  .tab.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-
-  /* ===== SECTIONS ===== */
-  section {
-    display: none;
-    padding: 40px 24px;
-    max-width: 900px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 1;
-    animation: fadeUp 0.4s ease;
-  }
-  section.active { display: block; }
-
-  /* ===== CARDS ===== */
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 28px;
-    margin-bottom: 20px;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s, transform 0.2s;
-  }
-  .card:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-  }
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent2), var(--accent));
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .card:hover::before { opacity: 1; }
-
-  .card-label {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-
-  .card h2 {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    color: #fff;
-  }
-
-  .card p, .card li {
-    font-size: 14px;
-    line-height: 1.8;
-    color: #94a3b8;
-  }
-
-  .card ul {
-    list-style: none;
-    padding: 0;
-  }
-
-  .card ul li {
-    padding: 6px 0 6px 20px;
-    position: relative;
-  }
-
-  .card ul li::before {
-    content: '▸';
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-  }
-
-  /* ===== CLOUD MODEL COMPARE ===== */
-  .compare-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-
-  @media (max-width: 600px) {
-    .compare-grid { grid-template-columns: 1fr; }
-  }
-
-  .model-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    text-align: center;
-    transition: all 0.3s;
-    cursor: pointer;
-  }
-
-  .model-card:hover, .model-card.selected {
-    transform: scale(1.03);
-  }
-
-  .model-card.iaas { border-top: 3px solid var(--warn); }
-  .model-card.paas { border-top: 3px solid var(--accent2); }
-  .model-card.saas { border-top: 3px solid var(--accent3); }
-  .model-card.selected { box-shadow: 0 0 24px rgba(0,212,255,0.2); }
-
-  .model-icon { font-size: 36px; margin-bottom: 12px; }
-  .model-name {
-    font-family: 'Space Mono', monospace;
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .model-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
-
-  /* ===== LAYER DIAGRAM ===== */
-  .layer-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin: 20px 0;
-  }
-
-  .layer {
-    padding: 14px 20px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: all 0.3s;
-    cursor: default;
-  }
-
-  .layer:hover { transform: translateX(6px); }
-  .layer .layer-tag {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    padding: 2px 8px;
-    border-radius: 4px;
-    margin-left: auto;
-    white-space: nowrap;
-  }
-
-  .layer.user { background: rgba(16,185,129,0.15); border-left: 3px solid var(--accent3); }
-  .layer.app  { background: rgba(0,212,255,0.12); border-left: 3px solid var(--accent); }
-  .layer.data { background: rgba(124,58,237,0.15); border-left: 3px solid var(--accent2); }
-  .layer.runtime { background: rgba(245,158,11,0.12); border-left: 3px solid var(--warn); }
-  .layer.infra { background: rgba(239,68,68,0.1); border-left: 3px solid var(--danger); }
-
-  /* ===== QUIZ ===== */
-  .quiz-container { max-width: 700px; margin: 0 auto; }
-  .question-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 28px;
-    display: none;
-    animation: fadeUp 0.3s ease;
-  }
-  .question-card.active { display: block; }
-
-  .q-number {
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    margin-bottom: 12px;
-  }
-
-  .q-text {
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 24px;
-    line-height: 1.5;
-    color: #fff;
-  }
-
-  .options {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .option {
-    padding: 14px 18px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: all 0.2s;
-    background: var(--surface);
-    text-align: left;
-    color: var(--text);
-  }
-  .option:hover { border-color: var(--accent); background: rgba(0,212,255,0.06); }
-  .option.correct { border-color: var(--accent3); background: rgba(16,185,129,0.15); color: #fff; }
-  .option.wrong { border-color: var(--danger); background: rgba(239,68,68,0.12); }
-
-  .feedback {
-    margin-top: 16px;
-    padding: 14px;
-    border-radius: 8px;
-    font-size: 13px;
-    display: none;
-    line-height: 1.7;
-  }
-  .feedback.show { display: block; }
-  .feedback.correct-fb { background: rgba(16,185,129,0.1); border: 1px solid var(--accent3); color: #6ee7b7; }
-  .feedback.wrong-fb { background: rgba(239,68,68,0.1); border: 1px solid var(--danger); color: #fca5a5; }
-
-  .btn-next {
-    margin-top: 20px;
-    padding: 12px 28px;
-    background: var(--accent);
-    color: #0a0e1a;
-    border: none;
-    border-radius: 8px;
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    cursor: pointer;
-    display: none;
-    transition: all 0.2s;
-  }
-  .btn-next:hover { background: #00b4d8; transform: translateY(-1px); }
-  .btn-next.show { display: inline-block; }
-
-  .quiz-progress {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 24px;
-  }
-  .progress-dot {
-    flex: 1;
-    height: 4px;
-    border-radius: 2px;
-    background: var(--border);
-    transition: background 0.3s;
-  }
-  .progress-dot.done { background: var(--accent); }
-  .progress-dot.current { background: var(--accent2); }
-
-  .score-board {
-    display: none;
-    text-align: center;
-    padding: 48px 24px;
-    background: var(--card);
-    border-radius: 12px;
-    border: 1px solid var(--border);
-  }
-  .score-board.show { display: block; }
-  .score-number {
-    font-size: 72px;
-    font-weight: 800;
-    background: linear-gradient(135deg, var(--accent), var(--accent3));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    font-family: 'Space Mono', monospace;
-  }
-  .score-label { color: var(--muted); font-size: 14px; margin-top: 8px; }
-  .score-msg { margin-top: 16px; font-size: 16px; font-weight: 600; }
-
-  /* ===== SCENARIO ===== */
-  .scenario-card {
-    background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(0,212,255,0.05));
-    border: 1px solid var(--accent2);
-    border-radius: 12px;
-    padding: 28px;
-    margin-bottom: 20px;
-  }
-  .scenario-title {
-    font-family: 'Space Mono', monospace;
-    font-size: 13px;
-    color: var(--accent2);
-    margin-bottom: 12px;
-  }
-  .scenario-text { font-size: 15px; line-height: 1.8; color: #cbd5e1; }
-
-  /* ===== SAAS APPS GRID ===== */
-  .apps-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 14px;
-    margin: 20px 0;
-  }
-
-  .app-item {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px 14px;
-    text-align: center;
-    transition: all 0.2s;
-    cursor: default;
-  }
-  .app-item:hover {
-    border-color: var(--accent);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-  }
-  .app-emoji { font-size: 28px; margin-bottom: 8px; }
-  .app-name { font-size: 13px; font-weight: 600; color: #fff; }
-  .app-cat { font-size: 11px; color: var(--muted); margin-top: 4px; }
-
-  /* ===== TIMELINE ===== */
-  .timeline {
-    position: relative;
-    padding-left: 32px;
-  }
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 8px;
-    top: 0; bottom: 0;
-    width: 2px;
-    background: linear-gradient(180deg, var(--accent), var(--accent2));
-  }
-  .tl-item {
-    position: relative;
-    margin-bottom: 28px;
-    opacity: 0;
-    animation: fadeUp 0.5s ease forwards;
-  }
-  .tl-item:nth-child(1) { animation-delay: 0.1s; }
-  .tl-item:nth-child(2) { animation-delay: 0.2s; }
-  .tl-item:nth-child(3) { animation-delay: 0.3s; }
-  .tl-item:nth-child(4) { animation-delay: 0.4s; }
-  .tl-item:nth-child(5) { animation-delay: 0.5s; }
-  .tl-item:nth-child(6) { animation-delay: 0.6s; }
-
-  .tl-dot {
-    position: absolute;
-    left: -28px;
-    top: 4px;
-    width: 14px; height: 14px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: 2px solid var(--bg);
-    box-shadow: var(--glow);
-  }
-  .tl-meeting {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    color: var(--accent);
-    margin-bottom: 4px;
-    letter-spacing: 1px;
-  }
-  .tl-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; }
-  .tl-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
-
-  /* ===== RUBRIK TABLE ===== */
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
-  th {
-    background: rgba(0,212,255,0.1);
-    padding: 12px 16px;
-    text-align: left;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: var(--accent);
-    border-bottom: 1px solid var(--border);
-  }
-  td {
-    padding: 12px 16px;
-    border-bottom: 1px solid rgba(42,58,85,0.5);
-    vertical-align: top;
-    color: #94a3b8;
-    line-height: 1.6;
-  }
-  tr:hover td { background: rgba(255,255,255,0.02); }
-
-  /* ===== INFO BOX ===== */
-  .info-box {
-    border-left: 3px solid var(--accent);
-    background: rgba(0,212,255,0.06);
-    padding: 14px 18px;
-    border-radius: 0 8px 8px 0;
-    margin: 16px 0;
-    font-size: 13px;
-    color: #94a3b8;
-    line-height: 1.7;
-  }
-  .info-box strong { color: var(--accent); }
-
-  /* ===== FLIP CARDS ===== */
-  .flip-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 16px;
-    margin: 20px 0;
-  }
-  .flip-card {
-    height: 160px;
-    perspective: 800px;
-    cursor: pointer;
-  }
-  .flip-inner {
-    position: relative;
-    width: 100%; height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.5s;
-  }
-  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
-  .flip-front, .flip-back {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    border-radius: 10px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-  }
-  .flip-front {
-    background: var(--card);
-    border: 1px solid var(--border);
-  }
-  .flip-back {
-    background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(124,58,237,0.15));
-    border: 1px solid var(--accent);
-    transform: rotateY(180deg);
-  }
-  .flip-emoji { font-size: 28px; margin-bottom: 8px; }
-  .flip-q { font-size: 12px; color: var(--muted); }
-  .flip-a { font-size: 12px; color: var(--text); line-height: 1.5; }
-  .flip-hint { font-size: 10px; color: var(--muted); margin-top: 8px; font-family: 'Space Mono', monospace; }
-
-  /* ===== ANIMATIONS ===== */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ===== BTN ===== */
-  .btn {
-    padding: 10px 20px;
-    border: 1px solid var(--accent);
-    background: transparent;
-    color: var(--accent);
-    border-radius: 6px;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-transform: uppercase;
-  }
-  .btn:hover { background: var(--accent); color: var(--bg); }
-
-  .section-title {
-    font-size: 24px;
-    font-weight: 800;
-    color: #fff;
-    margin-bottom: 8px;
-  }
-  .section-sub {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 28px;
-  }
-
-  /* ===== FOOTER ===== */
-  footer {
-    text-align: center;
-    padding: 32px;
-    border-top: 1px solid var(--border);
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    position: relative;
-    z-index: 1;
-  }
+:root{--bg:#f5f2eb;--ink:#1a1a14;--ink2:#3d3d30;--muted:#8a8a78;--card:#ffffff;--border:#ddd8ce;--blue:#1a56e8;--orange:#e86a1a;--green:#1a9e5c;--red:#e82e1a;--yellow:#f5c842;--blue-tint:#eef2fd;--orange-tint:#fdf2ee;--green-tint:#eefaf4;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--ink);font-family:'Cabinet Grotesk',sans-serif;min-height:100vh;overflow-x:hidden;}
+.site-header{background:var(--ink);color:#fff;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:200;}
+.site-logo{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:10px;}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.8);}}
+.header-meta{font-size:11px;font-family:'JetBrains Mono',monospace;color:rgba(255,255,255,.45);letter-spacing:.5px;}
+.pertemuan-nav{background:var(--ink2);display:flex;overflow-x:auto;scrollbar-width:none;position:sticky;top:56px;z-index:190;}
+.pertemuan-nav::-webkit-scrollbar{display:none;}
+.p-tab{flex-shrink:0;padding:0 22px;height:48px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.4);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none;font-family:'Cabinet Grotesk',sans-serif;}
+.p-tab:hover{color:rgba(255,255,255,.75);}
+.p-tab.active{color:#fff;border-bottom-color:var(--yellow);}
+.page{display:none;min-height:calc(100vh - 104px);}
+.page.active{display:block;}
+.page-hero{background:var(--ink);color:#fff;padding:48px 32px 40px;position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.03);}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--yellow);text-transform:uppercase;margin-bottom:12px;}
+.hero-title{font-family:'Instrument Serif',serif;font-size:clamp(26px,4vw,42px);font-weight:400;line-height:1.15;margin-bottom:12px;max-width:640px;}
+.hero-desc{font-size:14px;color:rgba(255,255,255,.55);line-height:1.7;max-width:520px;}
+.hero-sintaks{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;}
+.sintaks-chip{font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 12px;border:1px solid rgba(255,255,255,.2);border-radius:20px;color:rgba(255,255,255,.6);letter-spacing:.5px;}
+.sintaks-chip.active-s{border-color:var(--yellow);color:var(--yellow);background:rgba(245,200,66,.08);}
+.page-content{padding:40px 32px;max-width:960px;margin:0 auto;}
+@media(max-width:640px){.page-content{padding:28px 20px;}.page-hero{padding:36px 20px 32px;}.site-header{padding:0 20px;}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px;}
+.card-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.card h2{font-size:20px;font-weight:800;margin-bottom:12px;color:var(--ink);}
+.dq-banner{background:linear-gradient(135deg,#1a1a14 0%,#2d2d20 100%);border-radius:16px;padding:32px;margin-bottom:20px;position:relative;overflow:hidden;}
+.dq-banner::before{content:'"';position:absolute;right:24px;top:-10px;font-family:'Instrument Serif',serif;font-size:120px;color:rgba(245,200,66,.15);line-height:1;pointer-events:none;}
+.dq-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--yellow);margin-bottom:12px;}
+.dq-text{font-family:'Instrument Serif',serif;font-size:clamp(15px,2.2vw,20px);color:#fff;line-height:1.55;font-style:italic;}
+.amplop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:4px;}
+.amplop-card{border:1.5px dashed var(--border);border-radius:12px;padding:20px 16px;cursor:pointer;transition:all .25s;text-align:center;background:var(--bg);}
+.amplop-card:hover,.amplop-card.chosen{border-color:var(--blue);background:var(--blue-tint);transform:translateY(-2px);}
+.amplop-icon{font-size:32px;margin-bottom:10px;}
+.amplop-name{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.amplop-desc{font-size:11px;color:var(--muted);line-height:1.4;}
+.cloud-animator{background:var(--ink);border-radius:16px;padding:32px;margin-bottom:20px;overflow:hidden;}
+.model-selector{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap;}
+.model-btn{padding:8px 20px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;border:1.5px solid transparent;font-family:'Cabinet Grotesk',sans-serif;}
+.model-btn.iaas{color:#f5c842;border-color:#f5c842;background:transparent;}
+.model-btn.iaas:hover,.model-btn.iaas.active{background:#f5c842;color:#1a1a14;}
+.model-btn.paas{color:#4ab5e8;border-color:#4ab5e8;background:transparent;}
+.model-btn.paas:hover,.model-btn.paas.active{background:#4ab5e8;color:#1a1a14;}
+.model-btn.saas{color:#4ae88c;border-color:#4ae88c;background:transparent;}
+.model-btn.saas:hover,.model-btn.saas.active{background:#4ae88c;color:#1a1a14;}
+.stack-visual{display:flex;flex-direction:column;gap:3px;}
+.stack-row{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:8px;transition:all .4s ease;}
+.stack-icon{font-size:16px;width:24px;text-align:center;flex-shrink:0;}
+.stack-label{font-size:13px;font-weight:600;flex:1;}
+.stack-owner{font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 10px;border-radius:4px;white-space:nowrap;letter-spacing:.5px;margin-left:auto;}
+.stack-row.kamu{background:rgba(255,255,255,.06);}
+.stack-row.kamu .stack-label{color:rgba(255,255,255,.5);}
+.stack-row.kamu .stack-owner{background:rgba(255,255,255,.08);color:rgba(255,255,255,.4);}
+.stack-row.vendor{background:rgba(74,232,140,.1);border:1px solid rgba(74,232,140,.2);}
+.stack-row.vendor .stack-label{color:#fff;}
+.stack-row.vendor .stack-owner{background:rgba(74,232,140,.2);color:#4ae88c;}
+.stack-row.vendor-y{background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.15);}
+.stack-row.vendor-y .stack-label{color:#fff;}
+.stack-row.vendor-y .stack-owner{background:rgba(245,200,66,.15);color:#f5c842;}
+.stack-row.vendor-b{background:rgba(74,181,232,.08);border:1px solid rgba(74,181,232,.15);}
+.stack-row.vendor-b .stack-label{color:#fff;}
+.stack-row.vendor-b .stack-owner{background:rgba(74,181,232,.15);color:#4ab5e8;}
+.model-info{margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:600px){.model-info{grid-template-columns:1fr;}}
+.model-info-box{background:rgba(255,255,255,.05);border-radius:10px;padding:16px;}
+.mib-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.4);margin-bottom:8px;}
+.mib-text{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;}
+.arch-diagram{background:var(--ink);border-radius:16px;padding:32px;margin-bottom:20px;}
+.arch-title{color:rgba(255,255,255,.5);font-size:11px;margin-bottom:20px;font-family:'JetBrains Mono',monospace;letter-spacing:1.5px;}
+.arch-flow{display:flex;flex-direction:column;align-items:center;gap:0;}
+.arch-node{width:100%;max-width:480px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 20px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .25s;position:relative;}
+.arch-node:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);transform:scale(1.02);}
+.arch-node.highlight{background:rgba(74,232,140,.12);border-color:rgba(74,232,140,.4);}
+.arch-node-icon{font-size:20px;flex-shrink:0;}
+.arch-node-label{flex:1;font-size:13px;font-weight:600;color:#fff;}
+.arch-node-sub{font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;}
+.arch-tag{font-family:'JetBrains Mono',monospace;font-size:9px;padding:2px 8px;border-radius:3px;background:rgba(74,232,140,.15);color:#4ae88c;margin-left:auto;}
+.arch-arrow{width:2px;height:28px;background:linear-gradient(180deg,rgba(74,232,140,.6),rgba(74,232,140,.1));position:relative;display:flex;justify-content:flex-end;align-items:center;flex-direction:column;}
+.arch-arrow::after{content:'▾';color:rgba(74,232,140,.6);font-size:12px;margin-top:-4px;}
+.arch-tooltip{position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);background:#fff;color:var(--ink);font-size:12px;padding:10px 14px;border-radius:8px;width:200px;line-height:1.5;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:10;}
+.arch-tooltip::after{content:'';position:absolute;left:100%;top:50%;transform:translateY(-50%);border:6px solid transparent;border-left-color:#fff;}
+.arch-node:hover .arch-tooltip{opacity:1;}
+.compare-race{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px;}
+.race-title{font-size:16px;font-weight:800;margin-bottom:20px;}
+.race-label{font-size:12px;font-weight:700;margin-bottom:8px;color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:.5px;}
+.race-bar-wrap{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.race-bar-bg{flex:1;height:36px;background:var(--bg);border-radius:6px;overflow:hidden;border:1px solid var(--border);}
+.race-bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding:0 12px;font-size:12px;font-weight:700;color:#fff;transition:width 1.2s cubic-bezier(.4,0,.2,1);white-space:nowrap;}
+.race-val{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;width:80px;text-align:right;flex-shrink:0;}
+.race-btn{margin-top:16px;padding:10px 22px;background:var(--ink);color:#fff;border:none;border-radius:8px;font-family:'Cabinet Grotesk',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.race-btn:hover{background:var(--ink2);}
+.platform-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:16px;}
+.platform-card{background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:16px 12px;text-align:center;cursor:pointer;transition:all .2s;}
+.platform-card:hover,.platform-card.selected{border-color:var(--blue);background:var(--blue-tint);transform:translateY(-2px);}
+.pf-emoji{font-size:28px;margin-bottom:8px;}
+.pf-name{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:3px;}
+.pf-cat{font-size:10px;color:var(--muted);}
+.platform-detail{background:var(--ink);border-radius:12px;padding:24px;color:#fff;display:none;animation:fadeUp .3s ease;margin-bottom:20px;}
+.platform-detail.show{display:block;}
+.pd-header{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.pd-emoji{font-size:36px;}
+.pd-name{font-size:20px;font-weight:800;}
+.pd-cat{font-size:12px;color:rgba(255,255,255,.5);margin-top:2px;font-family:'JetBrains Mono',monospace;}
+.pd-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+@media(max-width:600px){.pd-grid{grid-template-columns:1fr;}}
+.pd-box{background:rgba(255,255,255,.06);border-radius:8px;padding:14px;}
+.konsep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:20px;}
+.konsep-card{border-radius:14px;padding:22px;cursor:pointer;transition:transform .2s;position:relative;overflow:hidden;}
+.konsep-card:hover{transform:translateY(-3px);}
+.konsep-card.blue{background:var(--blue-tint);border:1.5px solid rgba(26,86,232,.2);}
+.konsep-card.orange{background:var(--orange-tint);border:1.5px solid rgba(232,106,26,.2);}
+.konsep-card.green{background:var(--green-tint);border:1.5px solid rgba(26,158,92,.2);}
+.konsep-icon{font-size:28px;margin-bottom:12px;}
+.konsep-term{font-size:16px;font-weight:800;margin-bottom:6px;color:var(--ink);}
+.konsep-def{font-size:13px;color:var(--ink2);line-height:1.6;}
+.konsep-expand{margin-top:12px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:6px;}
+.konsep-card.blue .konsep-expand{color:var(--blue);}
+.konsep-card.orange .konsep-expand{color:var(--orange);}
+.konsep-card.green .konsep-expand{color:var(--green);}
+.konsep-extra{font-size:12px;line-height:1.6;color:var(--ink2);margin-top:12px;padding-top:12px;border-top:1px solid rgba(0,0,0,.08);display:none;}
+.konsep-extra.open{display:block;}
+.prosedur-steps{display:flex;flex-direction:column;gap:0;margin-top:4px;}
+.ps-item{display:flex;gap:16px;align-items:flex-start;position:relative;}
+.ps-item:not(:last-child)::after{content:'';position:absolute;left:19px;top:40px;bottom:0;width:2px;background:linear-gradient(180deg,var(--blue),transparent);}
+.ps-num{width:40px;height:40px;border-radius:50%;border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--blue);flex-shrink:0;background:#fff;position:relative;z-index:1;}
+.ps-body{padding:8px 0 28px;}
+.ps-title{font-size:15px;font-weight:800;margin-bottom:6px;}
+.ps-focus{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:8px;}
+.ps-list{list-style:none;padding:0;}
+.ps-list li{font-size:13px;color:var(--ink2);padding:4px 0 4px 18px;position:relative;line-height:1.5;}
+.ps-list li::before{content:'→';position:absolute;left:0;color:var(--blue);font-size:11px;}
+.cost-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px;}
+@media(max-width:600px){.cost-compare{grid-template-columns:1fr;}}
+.cost-col{border-radius:12px;padding:20px;}
+.cost-col.onprem{background:#fff5f5;border:1.5px solid rgba(232,46,26,.15);}
+.cost-col.saas-col{background:#f0fdf7;border:1.5px solid rgba(26,158,92,.15);}
+.cost-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.cost-icon{font-size:22px;}
+.cost-name{font-size:14px;font-weight:800;}
+.cost-col.onprem .cost-name{color:var(--red);}
+.cost-col.saas-col .cost-name{color:var(--green);}
+.cost-item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:13px;}
+.cost-item:last-of-type{border:none;}
+.cost-key{color:var(--ink2);}
+.cost-val{font-weight:700;}
+.cost-col.onprem .cost-val{color:var(--red);}
+.cost-col.saas-col .cost-val{color:var(--green);}
+.refleksi-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:600px){.refleksi-wrap{grid-template-columns:1fr;}}
+.ref-card{background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:20px;}
+.ref-q{font-size:13px;font-weight:700;margin-bottom:10px;color:var(--ink);}
+.ref-input{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:'Cabinet Grotesk',sans-serif;font-size:13px;background:#fff;color:var(--ink);resize:none;min-height:70px;outline:none;transition:border-color .2s;}
+.ref-input:focus{border-color:var(--blue);}
+.kuis-wrap{max-width:640px;}
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;display:none;animation:fadeUp .3s ease;}
+.q-card.active{display:block;}
+.q-prog{display:flex;gap:4px;margin-bottom:20px;}
+.q-dot{flex:1;height:3px;border-radius:2px;background:var(--border);transition:background .3s;}
+.q-dot.done{background:var(--blue);}
+.q-dot.cur{background:var(--orange);}
+.q-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:10px;letter-spacing:1.5px;}
+.q-text{font-size:17px;font-weight:800;line-height:1.4;margin-bottom:20px;color:var(--ink);}
+.q-opts{display:flex;flex-direction:column;gap:8px;}
+.q-opt{padding:13px 16px;border:1.5px solid var(--border);border-radius:9px;cursor:pointer;font-size:13px;font-family:'Cabinet Grotesk',sans-serif;font-weight:500;text-align:left;background:#fff;color:var(--ink);transition:all .2s;}
+.q-opt:hover{border-color:var(--blue);background:var(--blue-tint);}
+.q-opt.correct{border-color:var(--green);background:var(--green-tint);color:var(--green);}
+.q-opt.wrong{border-color:var(--red);background:#fff5f5;color:var(--red);}
+.q-fb{margin-top:14px;padding:12px 16px;border-radius:9px;font-size:13px;display:none;line-height:1.65;}
+.q-fb.show{display:block;}
+.q-fb.c{background:var(--green-tint);border:1px solid rgba(26,158,92,.3);color:var(--green);}
+.q-fb.w{background:#fff5f5;border:1px solid rgba(232,46,26,.2);color:var(--red);}
+.q-next{margin-top:16px;padding:11px 24px;background:var(--ink);color:#fff;border:none;border-radius:8px;font-family:'Cabinet Grotesk',sans-serif;font-size:13px;font-weight:700;cursor:pointer;display:none;transition:all .2s;}
+.q-next:hover{background:var(--ink2);}
+.q-next.show{display:inline-block;}
+.score-wrap{display:none;text-align:center;padding:48px 24px;background:var(--card);border:1px solid var(--border);border-radius:14px;}
+.score-wrap.show{display:block;}
+.score-big{font-family:'Instrument Serif',serif;font-size:80px;font-weight:400;color:var(--blue);line-height:1;}
+.score-sub{color:var(--muted);font-size:13px;margin-top:6px;font-family:'JetBrains Mono',monospace;letter-spacing:1px;}
+.score-msg{margin-top:16px;font-size:16px;font-weight:700;}
+.score-act{margin-top:24px;padding:12px 28px;background:var(--ink);color:#fff;border:none;border-radius:8px;font-family:'Cabinet Grotesk',sans-serif;font-size:13px;font-weight:700;cursor:pointer;}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:12px;margin-top:32px;display:flex;align-items:center;gap:10px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.badge{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;padding:5px 12px;border-radius:4px;font-weight:500;text-transform:uppercase;}
+.badge.b{background:var(--blue-tint);color:var(--blue);border:1px solid rgba(26,86,232,.2);}
+.badge.o{background:var(--orange-tint);color:var(--orange);border:1px solid rgba(232,106,26,.2);}
+.badge.g{background:var(--green-tint);color:var(--green);border:1px solid rgba(26,158,92,.2);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-12px);}to{opacity:1;transform:translateX(0);}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="badge">SMK Kelas XII — Fase F</div>
-  <h1>Software as a Service</h1>
-  <p class="subtitle">Media Belajar Interaktif · Sistem Informasi, Jaringan & Aplikasi</p>
+<header class="site-header">
+  <div class="site-logo"><div class="logo-dot"></div>Media Ajar SaaS</div>
+  <div class="header-meta">SMK XII · Fase F · PjBL · 6 Pertemuan</div>
 </header>
-
-<nav>
-  <button class="tab active" onclick="showTab('materi')">📚 Materi</button>
-  <button class="tab" onclick="showTab('model')">☁️ Model Cloud</button>
-  <button class="tab" onclick="showTab('contoh')">🚀 Contoh SaaS</button>
-  <button class="tab" onclick="showTab('flashcard')">🃏 Flashcard</button>
-  <button class="tab" onclick="showTab('skenario')">🎯 Skenario</button>
-  <button class="tab" onclick="showTab('kuis')">🧠 Kuis</button>
-  <button class="tab" onclick="showTab('lkpd')">📝 LKPD</button>
+<nav class="pertemuan-nav">
+  <button class="p-tab active" onclick="showPage('p0')">🏠 Beranda</button>
+  <button class="p-tab" onclick="showPage('p1')">1 · Start Project</button>
+  <button class="p-tab" onclick="showPage('p2')">2 · Analisis Konsep</button>
+  <button class="p-tab" onclick="showPage('p3')">3 · Evaluasi Platform</button>
+  <button class="p-tab" onclick="showPage('p4')">4 · Design Solution</button>
+  <button class="p-tab" onclick="showPage('p5')">5 · Finalisasi</button>
+  <button class="p-tab" onclick="showPage('p6')">6 · Presentasi</button>
 </nav>
 
-<!-- ===== MATERI ===== -->
-<section id="materi" class="active">
-  <div class="section-title">Apa itu SaaS?</div>
-  <p class="section-sub">Konsep dasar Software as a Service dan mengapa penting di era digital</p>
-
-  <div class="card">
-    <div class="card-label">Definisi</div>
-    <h2>Software as a Service (SaaS)</h2>
-    <p>SaaS adalah model layanan cloud di mana perangkat lunak diakses melalui internet tanpa perlu instalasi. Pengguna cukup membuka browser dan langsung menggunakan aplikasi — mulai dari email, spreadsheet, hingga CRM perusahaan.</p>
-    <div class="info-box" style="margin-top:16px">
-      <strong>Pemahaman Bermakna:</strong> SaaS bukan sekadar aplikasi "tanpa install", melainkan esensi dari efisiensi era digital yang memungkinkan kerja kolaboratif dari mana saja. Kamu bukan hanya pengguna — tapi calon profesional IT yang merekomendasikan solusi cloud terbaik!
+<!-- BERANDA -->
+<div class="page active" id="p0">
+  <div class="page-hero">
+    <div class="hero-eyebrow">Media Ajar Interaktif · PjBL · SMK Kelas XII SIJA</div>
+    <div class="hero-title">Software as a Service<br><em style="color:rgba(255,255,255,.5);font-style:italic">— dari konsep ke solusi nyata</em></div>
+    <div class="hero-desc">Kamu akan berperan sebagai <strong style="color:#fff">IT Consultant</strong> yang merancang solusi SaaS untuk organisasi nyata. Mulai dari investigasi masalah hingga pitching solusi ke klien.</div>
+    <div class="hero-sintaks">
+      <span class="sintaks-chip active-s">S1 · Start</span><span class="sintaks-chip active-s">S2 · Design</span>
+      <span class="sintaks-chip active-s">S3 · Schedule</span><span class="sintaks-chip active-s">S4 · Monitor</span>
+      <span class="sintaks-chip active-s">S5 · Assess</span><span class="sintaks-chip active-s">S6 · Evaluate</span>
     </div>
   </div>
-
-  <div class="card">
-    <div class="card-label">Karakteristik Utama</div>
-    <h2>5 Ciri Khas SaaS</h2>
-    <ul>
-      <li><strong style="color:#fff">Multi-tenancy</strong> — Satu infrastruktur melayani banyak pelanggan secara bersamaan</li>
-      <li><strong style="color:#fff">Aksesibilitas Universal</strong> — Dapat diakses dari perangkat apapun melalui browser</li>
-      <li><strong style="color:#fff">Model Berlangganan</strong> — Bayar per bulan/tahun, bukan beli lisensi selamanya</li>
-      <li><strong style="color:#fff">Update Otomatis</strong> — Fitur baru langsung tersedia tanpa upgrade manual</li>
-      <li><strong style="color:#fff">Skalabilitas</strong> — Kapasitas bisa ditambah/dikurangi sesuai kebutuhan</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <div class="card-label">Arsitektur</div>
-    <h2>Layer Arsitektur SaaS</h2>
-    <p style="margin-bottom:16px; color:#64748b">Hover pada setiap layer untuk memahami perannya</p>
-    <div class="layer-stack">
-      <div class="layer user" title="Pengguna mengakses via browser">
-        👤 Pengguna (User Interface)
-        <span class="layer-tag" style="background:rgba(16,185,129,0.2); color:#34d399">DIKELOLA VENDOR</span>
-      </div>
-      <div class="layer app" title="Logika aplikasi, fitur, business rules">
-        ⚙️ Logika Aplikasi (Application Layer)
-        <span class="layer-tag" style="background:rgba(0,212,255,0.2); color:#22d3ee">DIKELOLA VENDOR</span>
-      </div>
-      <div class="layer data" title="Database, penyimpanan, enkripsi data">
-        🗄️ Data & Database
-        <span class="layer-tag" style="background:rgba(124,58,237,0.2); color:#a78bfa">DIKELOLA VENDOR</span>
-      </div>
-      <div class="layer runtime" title="OS, middleware, runtime environment">
-        🖥️ Runtime & Middleware
-        <span class="layer-tag" style="background:rgba(245,158,11,0.2); color:#fbbf24">DIKELOLA VENDOR</span>
-      </div>
-      <div class="layer infra" title="Server fisik, jaringan, datacenter">
-        🏗️ Infrastruktur & Jaringan
-        <span class="layer-tag" style="background:rgba(239,68,68,0.2); color:#f87171">DIKELOLA VENDOR</span>
-      </div>
+  <div class="page-content">
+    <div class="dq-banner">
+      <div class="dq-label">Driving Question</div>
+      <div class="dq-text">"Bagaimana merancang solusi SaaS yang efisien untuk sebuah organisasi tanpa membangun infrastruktur dari nol?"</div>
     </div>
-    <p style="color:#64748b; font-size:13px">✅ Dengan SaaS, <strong style="color:#10b981">semua layer</strong> dikelola oleh vendor — kamu hanya perlu fokus menggunakan aplikasinya.</p>
+    <div class="section-label">Alur 6 Pertemuan PjBL</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:24px">
+      <div class="card" style="cursor:pointer;border-left:4px solid var(--blue)" onclick="showPage('p1')"><div style="font-size:15px;font-weight:800;margin-bottom:6px">🚀 Pertemuan 1 — Start Project</div><div style="font-size:13px;color:var(--muted)">Terima Amplop Misi, bentuk kelompok, identifikasi masalah.</div><div style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--blue)">S1 · S2 · S3 →</div></div>
+      <div class="card" style="cursor:pointer;border-left:4px solid var(--orange)" onclick="showPage('p2')"><div style="font-size:15px;font-weight:800;margin-bottom:6px">☁️ Pertemuan 2 — Analisis Konsep</div><div style="font-size:13px;color:var(--muted)">Eksplorasi IaaS, PaaS, SaaS dan arsitekturnya.</div><div style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--orange)">S3 · S4 →</div></div>
+      <div class="card" style="cursor:pointer;border-left:4px solid var(--green)" onclick="showPage('p3')"><div style="font-size:15px;font-weight:800;margin-bottom:6px">🔍 Pertemuan 3 — Evaluasi Platform</div><div style="font-size:13px;color:var(--muted)">Riset & bandingkan platform SaaS: fitur, harga, keamanan.</div><div style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--green)">S4 · S5 →</div></div>
+      <div class="card" style="cursor:pointer;border-left:4px solid #9b59b6" onclick="showPage('p4')"><div style="font-size:15px;font-weight:800;margin-bottom:6px">🗺️ Pertemuan 4 — Design Solution</div><div style="font-size:13px;color:var(--muted)">Rancang alur sistem, konfigurasi, dan integrasi API.</div><div style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#9b59b6">S2 · S4 →</div></div>
+      <div class="card" style="cursor:pointer;border-left:4px solid var(--red)" onclick="showPage('p5')"><div style="font-size:15px;font-weight:800;margin-bottom:6px">📊 Pertemuan 5 — Finalisasi</div><div style="font-size:13px;color:var(--muted)">Analisis biaya, susun proposal & slide presentasi.</div><div style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--red)">S4 · S5 →</div></div>
+      <div class="card" style="cursor:pointer;border-left:4px solid var(--yellow)" onclick="showPage('p6')"><div style="font-size:15px;font-weight:800;margin-bottom:6px">🏆 Pertemuan 6 — Presentasi</div><div style="font-size:13px;color:var(--muted)">Pitching ke "klien", defense, dan refleksi belajar.</div><div style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#b8861a">S5 · S6 →</div></div>
+    </div>
+    <div class="card"><div class="card-label">Profil Pelajar Pancasila</div><div class="badge-row" style="margin-bottom:0"><span class="badge b">🎯 Mandiri</span><span class="badge o">🧠 Bernalar Kritis</span><span class="badge g">💡 Kreatif</span><span class="badge g" style="background:#f0fdf7">🤝 Gotong Royong</span></div></div>
   </div>
+</div>
 
-  <div class="card">
-    <div class="card-label">Keuntungan & Keterbatasan</div>
-    <h2>Analisis SaaS</h2>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:12px">
-      <div>
-        <p style="color:#10b981; font-weight:700; margin-bottom:8px">✅ Keuntungan</p>
-        <ul>
-          <li>Tidak butuh server fisik</li>
-          <li>Deploy cepat (jam, bukan bulan)</li>
-          <li>Biaya lebih terprediksi</li>
-          <li>Akses dari mana saja</li>
-          <li>Maintenance ditangani vendor</li>
-        </ul>
-      </div>
-      <div>
-        <p style="color:#ef4444; font-weight:700; margin-bottom:8px">❌ Keterbatasan</p>
-        <ul>
-          <li>Bergantung koneksi internet</li>
-          <li>Kustomisasi lebih terbatas</li>
-          <li>Data di server vendor (privasi)</li>
-          <li>Biaya jangka panjang bisa tinggi</li>
-          <li>Vendor lock-in</li>
-        </ul>
-      </div>
+<!-- PERTEMUAN 1 -->
+<div class="page" id="p1">
+  <div class="page-hero">
+    <div class="hero-eyebrow">Pertemuan 1 · 2 × 45 Menit</div>
+    <div class="hero-title">Start the Project 🚀</div>
+    <div class="hero-desc">Terima misi, kenali masalah, dan mulai langkah pertama sebagai IT Consultant.</div>
+    <div class="hero-sintaks"><span class="sintaks-chip active-s">S1 · Start</span><span class="sintaks-chip active-s">S2 · Design</span><span class="sintaks-chip active-s">S3 · Schedule</span></div>
+  </div>
+  <div class="page-content">
+    <div class="dq-banner"><div class="dq-label">Driving Question</div><div class="dq-text">"Bagaimana merancang solusi SaaS yang efisien untuk sebuah organisasi tanpa membangun infrastruktur dari nol?"</div></div>
+    <div class="section-label">Amplop Misi — Pilih Studi Kasus Kelompokmu</div>
+    <div class="amplop-grid">
+      <div class="amplop-card" onclick="pilihKasus(this,'startup')"><div class="amplop-icon">📦</div><div class="amplop-name">Startup 20 Karyawan</div><div class="amplop-desc">Butuh email, storage & kolaborasi tanpa anggaran server fisik</div></div>
+      <div class="amplop-card" onclick="pilihKasus(this,'sekolah')"><div class="amplop-icon">🏫</div><div class="amplop-name">SMK Digital</div><div class="amplop-desc">Butuh sistem absensi digital dan manajemen data siswa efisien</div></div>
+      <div class="amplop-card" onclick="pilihKasus(this,'umkm')"><div class="amplop-icon">🛍️</div><div class="amplop-name">UMKM Toko Online</div><div class="amplop-desc">Ingin mulai jualan online tanpa membangun platform sendiri</div></div>
+      <div class="amplop-card" onclick="pilihKasus(this,'klinik')"><div class="amplop-icon">🏥</div><div class="amplop-name">Klinik Kesehatan</div><div class="amplop-desc">Butuh sistem rekam medis digital yang aman dan mudah diakses</div></div>
+    </div>
+    <div id="kasus-detail" style="display:none" class="card"><div class="card-label">Studi Kasus Dipilih</div><div id="kasus-content"></div></div>
+    <div class="section-label">Apa Itu SaaS? — Pengantar Singkat</div>
+    <div class="konsep-grid">
+      <div class="konsep-card blue" onclick="toggleKonsep(this)"><div class="konsep-icon">☁️</div><div class="konsep-term">Software as a Service</div><div class="konsep-def">Aplikasi siap pakai diakses lewat browser — tidak perlu install, semua dikelola vendor.</div><div class="konsep-expand">Selengkapnya ↓</div><div class="konsep-extra">Pengguna hanya butuh internet. Vendor mengurus server, database, update, dan keamanan. Contoh: Gmail, Google Docs, Canva, Zoom — semua itu SaaS!</div></div>
+      <div class="konsep-card orange" onclick="toggleKonsep(this)"><div class="konsep-icon">🏢</div><div class="konsep-term">Multi-Tenancy</div><div class="konsep-def">Satu infrastruktur melayani banyak pelanggan sekaligus — data masing-masing terisolasi.</div><div class="konsep-expand">Analogi ↓</div><div class="konsep-extra">Bayangkan apartemen: banyak penyewa, satu gedung. Setiap penyewa punya kunci sendiri. Begitulah multi-tenancy — aman dan efisien!</div></div>
+      <div class="konsep-card green" onclick="toggleKonsep(this)"><div class="konsep-icon">💰</div><div class="konsep-term">Model Subscription</div><div class="konsep-def">Bayar per bulan atau per tahun — bukan beli lisensi selamanya. Biaya terprediksi.</div><div class="konsep-expand">Contoh ↓</div><div class="konsep-extra">Seperti langganan Netflix atau Spotify. Bayar bulanan, bisa berhenti kapan saja, fitur selalu update otomatis tanpa biaya tambahan.</div></div>
+    </div>
+    <div class="section-label">Mini Kuis — Pertemuan 1</div>
+    <div id="kuis1" class="kuis-wrap">
+      <div class="q-prog" id="prog1"></div>
+      <div class="q-card active" data-q="0"><div class="q-num">P1 · SOAL 01/03</div><div class="q-text">Dari opsi berikut, mana yang BUKAN contoh SaaS?</div><div class="q-opts"><button class="q-opt" onclick="jawab(this,false,0,'k1')">A. Gmail</button><button class="q-opt" onclick="jawab(this,true,0,'k1')">B. Microsoft Word yang diinstall di laptop</button><button class="q-opt" onclick="jawab(this,false,0,'k1')">C. Canva</button><button class="q-opt" onclick="jawab(this,false,0,'k1')">D. Zoom</button></div><div class="q-fb"></div><button class="q-next" onclick="nextKuis(1,'k1')">Soal Berikutnya →</button></div>
+      <div class="q-card" data-q="1"><div class="q-num">P1 · SOAL 02/03</div><div class="q-text">Dengan SaaS, siapa yang mengelola server, database, dan update aplikasi?</div><div class="q-opts"><button class="q-opt" onclick="jawab(this,false,1,'k1')">A. Tim IT perusahaan pengguna</button><button class="q-opt" onclick="jawab(this,true,1,'k1')">B. Vendor / penyedia layanan SaaS</button><button class="q-opt" onclick="jawab(this,false,1,'k1')">C. Pemerintah</button><button class="q-opt" onclick="jawab(this,false,1,'k1')">D. ISP (Internet Service Provider)</button></div><div class="q-fb"></div><button class="q-next" onclick="nextKuis(2,'k1')">Soal Berikutnya →</button></div>
+      <div class="q-card" data-q="2"><div class="q-num">P1 · SOAL 03/03</div><div class="q-text">Startup butuh email dan storage tanpa beli server. Solusi paling tepat adalah...</div><div class="q-opts"><button class="q-opt" onclick="jawab(this,false,2,'k1')">A. Beli server Rp 80 juta dan install sendiri</button><button class="q-opt" onclick="jawab(this,false,2,'k1')">B. Pakai Gmail personal gratis biasa</button><button class="q-opt" onclick="jawab(this,true,2,'k1')">C. Langganan Google Workspace (SaaS)</button><button class="q-opt" onclick="jawab(this,false,2,'k1')">D. Tidak menggunakan email sama sekali</button></div><div class="q-fb"></div><button class="q-next" onclick="selesaiKuis('k1')">Lihat Hasil →</button></div>
+      <div class="score-wrap" id="score-k1"><div class="score-big" id="snum-k1">0/3</div><div class="score-sub">Skor Pertemuan 1</div><div class="score-msg" id="smsg-k1"></div><button class="score-act" onclick="resetKuis('k1')">Ulangi</button></div>
     </div>
   </div>
-</section>
+</div>
 
-<!-- ===== MODEL CLOUD ===== -->
-<section id="model">
-  <div class="section-title">Tiga Model Cloud</div>
-  <p class="section-sub">Klik kartu untuk melihat penjelasan detail masing-masing model</p>
-
-  <div class="compare-grid">
-    <div class="model-card iaas" onclick="selectModel('iaas')">
-      <div class="model-icon">🏗️</div>
-      <div class="model-name" style="color:#f59e0b">IaaS</div>
-      <div class="model-desc">Infrastructure as a Service</div>
+<!-- PERTEMUAN 2 -->
+<div class="page" id="p2">
+  <div class="page-hero">
+    <div class="hero-eyebrow">Pertemuan 2 · 2 × 45 Menit</div>
+    <div class="hero-title">Analisis Konsep ☁️</div>
+    <div class="hero-desc">Eksplorasi tiga model layanan cloud dan pahami arsitektur SaaS secara visual dan interaktif.</div>
+    <div class="hero-sintaks"><span class="sintaks-chip active-s">S3 · Schedule</span><span class="sintaks-chip active-s">S4 · Monitor</span></div>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Tiga Model Layanan Cloud — Klik untuk Eksplorasi</div>
+    <div class="cloud-animator">
+      <div class="model-selector">
+        <button class="model-btn iaas active" onclick="showModel('iaas',this)">🏗️ IaaS</button>
+        <button class="model-btn paas" onclick="showModel('paas',this)">🛠️ PaaS</button>
+        <button class="model-btn saas" onclick="showModel('saas',this)">☁️ SaaS</button>
+      </div>
+      <div class="stack-visual" id="stack-visual"></div>
+      <div class="model-info" id="model-info"></div>
     </div>
-    <div class="model-card paas" onclick="selectModel('paas')">
-      <div class="model-icon">🛠️</div>
-      <div class="model-name" style="color:#7c3aed">PaaS</div>
-      <div class="model-desc">Platform as a Service</div>
+    <div class="section-label">Arsitektur SaaS — Klik Layer untuk Detail</div>
+    <div class="arch-diagram">
+      <div class="arch-title">ARSITEKTUR LAYER SAAS — HOVER UNTUK PENJELASAN</div>
+      <div class="arch-flow">
+        <div class="arch-node highlight" onclick="highlightArch(this)"><div class="arch-node-icon">👤</div><div><div class="arch-node-label">User Interface</div><div class="arch-node-sub">Browser · Smartphone · Desktop App</div></div><div class="arch-tag">Diakses User</div><div class="arch-tooltip">Pengguna akses SaaS dari mana saja via browser — tidak perlu install apapun. Fleksibilitas inilah yang membuat SaaS revolusioner!</div></div>
+        <div class="arch-arrow"></div>
+        <div class="arch-node" onclick="highlightArch(this)"><div class="arch-node-icon">⚙️</div><div><div class="arch-node-label">Application Layer</div><div class="arch-node-sub">Business Logic · Fitur · Rules</div></div><div class="arch-tag">Vendor</div><div class="arch-tooltip">Logika bisnis dan semua fitur berjalan di sini. Dikelola penuh vendor — selalu ter-update tanpa pengguna perlu melakukan apapun.</div></div>
+        <div class="arch-arrow"></div>
+        <div class="arch-node" onclick="highlightArch(this)"><div class="arch-node-icon">🗄️</div><div><div class="arch-node-label">Data Layer</div><div class="arch-node-sub">Database · Storage · Enkripsi</div></div><div class="arch-tag">Vendor</div><div class="arch-tooltip">Data disimpan dengan enkripsi. Multi-tenancy memastikan data tiap organisasi terisolasi — tidak bisa diakses organisasi lain.</div></div>
+        <div class="arch-arrow"></div>
+        <div class="arch-node" onclick="highlightArch(this)"><div class="arch-node-icon">🖥️</div><div><div class="arch-node-label">Runtime & Middleware</div><div class="arch-node-sub">OS · Container · Environment</div></div><div class="arch-tag">Vendor</div><div class="arch-tooltip">OS dan runtime environment yang menjalankan aplikasi. Pengguna SaaS tidak perlu tahu atau kelola layer ini sama sekali.</div></div>
+        <div class="arch-arrow"></div>
+        <div class="arch-node" onclick="highlightArch(this)"><div class="arch-node-icon">🏗️</div><div><div class="arch-node-label">Infrastruktur</div><div class="arch-node-sub">Server Fisik · Jaringan · Datacenter</div></div><div class="arch-tag">Vendor</div><div class="arch-tooltip">Hardware fisik di datacenter besar. Biasanya di beberapa lokasi geografis (redundancy) untuk memastikan uptime tinggi.</div></div>
+      </div>
+      <div style="margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,.3);text-align:center">← Hover atau klik tiap node untuk penjelasan</div>
     </div>
-    <div class="model-card saas" onclick="selectModel('saas')">
-      <div class="model-icon">☁️</div>
-      <div class="model-name" style="color:#10b981">SaaS</div>
-      <div class="model-desc">Software as a Service</div>
+    <div class="section-label">Mini Kuis — Pertemuan 2</div>
+    <div id="kuis2" class="kuis-wrap">
+      <div class="q-prog" id="prog2"></div>
+      <div class="q-card active" data-q="0"><div class="q-num">P2 · SOAL 01/03</div><div class="q-text">Pada model IaaS, komponen apa yang MASIH dikelola pengguna sendiri?</div><div class="q-opts"><button class="q-opt" onclick="jawab(this,false,0,'k2')">A. Server fisik dan jaringan</button><button class="q-opt" onclick="jawab(this,true,0,'k2')">B. Aplikasi dan data</button><button class="q-opt" onclick="jawab(this,false,0,'k2')">C. Virtualisasi dan hardware</button><button class="q-opt" onclick="jawab(this,false,0,'k2')">D. Semua komponen dikelola vendor</button></div><div class="q-fb"></div><button class="q-next" onclick="nextKuis(1,'k2')">Soal Berikutnya →</button></div>
+      <div class="q-card" data-q="1"><div class="q-num">P2 · SOAL 02/03</div><div class="q-text">Developer ingin deploy aplikasi tanpa kelola server. Model cloud paling tepat adalah...</div><div class="q-opts"><button class="q-opt" onclick="jawab(this,false,1,'k2')">A. SaaS</button><button class="q-opt" onclick="jawab(this,true,1,'k2')">B. PaaS</button><button class="q-opt" onclick="jawab(this,false,1,'k2')">C. IaaS</button><button class="q-opt" onclick="jawab(this,false,1,'k2')">D. On-Premise</button></div><div class="q-fb"></div><button class="q-next" onclick="nextKuis(2,'k2')">Soal Berikutnya →</button></div>
+      <div class="q-card" data-q="2"><div class="q-num">P2 · SOAL 03/03</div><div class="q-text">Layer mana dalam arsitektur SaaS yang bisa diakses langsung oleh pengguna?</div><div class="q-opts"><button class="q-opt" onclick="jawab(this,false,2,'k2')">A. Data Layer</button><button class="q-opt" onclick="jawab(this,false,2,'k2')">B. Runtime & Middleware</button><button class="q-opt" onclick="jawab(this,true,2,'k2')">C. User Interface</button><button class="q-opt" onclick="jawab(this,false,2,'k2')">D. Infrastruktur</button></div><div class="q-fb"></div><button class="q-next" onclick="selesaiKuis('k2')">Lihat Hasil →</button></div>
+      <div class="score-wrap" id="score-k2"><div class="score-big" id="snum-k2">0/3</div><div class="score-sub">Skor Pertemuan 2</div><div class="score-msg" id="smsg-k2"></div><button class="score-act" onclick="resetKuis('k2')">Ulangi</button></div>
     </div>
   </div>
+</div>
 
-  <div id="model-detail" class="card" style="display:none">
-    <div id="model-content"></div>
+<!-- PERTEMUAN 3 -->
+<div class="page" id="p3">
+  <div class="page-hero">
+    <div class="hero-eyebrow">Pertemuan 3 · 2 × 45 Menit</div>
+    <div class="hero-title">Evaluasi Platform SaaS 🔍</div>
+    <div class="hero-desc">Riset dan bandingkan platform SaaS dari fitur, harga, dan keamanan. Temukan yang terbaik untuk misi kelompokmu.</div>
+    <div class="hero-sintaks"><span class="sintaks-chip active-s">S4 · Monitor</span><span class="sintaks-chip active-s">S5 · Assess</span></div>
   </div>
-
-  <div class="card">
-    <div class="card-label">Perbandingan</div>
-    <h2>Siapa Mengelola Apa?</h2>
-    <div style="overflow-x:auto; margin-top:16px">
-      <table>
-        <thead>
-          <tr>
-            <th>Komponen</th>
-            <th>On-Premise</th>
-            <th style="color:#f59e0b">IaaS</th>
-            <th style="color:#7c3aed">PaaS</th>
-            <th style="color:#10b981">SaaS</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Aplikasi</td><td>Kamu</td><td>Kamu</td><td>Kamu</td><td style="color:#10b981">Vendor ✓</td></tr>
-          <tr><td>Data</td><td>Kamu</td><td>Kamu</td><td>Kamu</td><td style="color:#10b981">Vendor ✓</td></tr>
-          <tr><td>Runtime</td><td>Kamu</td><td>Kamu</td><td style="color:#7c3aed">Vendor ✓</td><td style="color:#10b981">Vendor ✓</td></tr>
-          <tr><td>Middleware</td><td>Kamu</td><td>Kamu</td><td style="color:#7c3aed">Vendor ✓</td><td style="color:#10b981">Vendor ✓</td></tr>
-          <tr><td>OS</td><td>Kamu</td><td>Kamu</td><td style="color:#7c3aed">Vendor ✓</td><td style="color:#10b981">Vendor ✓</td></tr>
-          <tr><td>Virtualisasi</td><td>Kamu</td><td style="color:#f59e0b">Vendor ✓</td><td style="color:#7c3aed">Vendor ✓</td><td style="color:#10b981">Vendor ✓</td></tr>
-          <tr><td>Server</td><td>Kamu</td><td style="color:#f59e0b">Vendor ✓</td><td style="color:#7c3aed">Vendor ✓</td><td style="color:#10b981">Vendor ✓</td></tr>
-          <tr><td>Jaringan</td><td>Kamu</td><td style="color:#f59e0b">Vendor ✓</td><td style="color:#7c3aed">Vendor ✓</td><td style="color:#10b981">Vendor ✓</td></tr>
-        </tbody>
-      </table>
+  <div class="page-content">
+    <div class="section-label">Klik Platform untuk Lihat Detail Lengkap</div>
+    <div class="platform-grid">
+      <div class="platform-card" onclick="showPlat(this,'gws')"><div class="pf-emoji">🏢</div><div class="pf-name">Google Workspace</div><div class="pf-cat">Produktivitas & Email</div></div>
+      <div class="platform-card" onclick="showPlat(this,'notion')"><div class="pf-emoji">📝</div><div class="pf-name">Notion</div><div class="pf-cat">Dokumen & Manajemen</div></div>
+      <div class="platform-card" onclick="showPlat(this,'trello')"><div class="pf-emoji">📋</div><div class="pf-name">Trello</div><div class="pf-cat">Manajemen Proyek</div></div>
+      <div class="platform-card" onclick="showPlat(this,'zoom')"><div class="pf-emoji">🤝</div><div class="pf-name">Zoom</div><div class="pf-cat">Video Conference</div></div>
+      <div class="platform-card" onclick="showPlat(this,'canva')"><div class="pf-emoji">🎨</div><div class="pf-name">Canva</div><div class="pf-cat">Desain Grafis</div></div>
+      <div class="platform-card" onclick="showPlat(this,'shopify')"><div class="pf-emoji">🛒</div><div class="pf-name">Shopify</div><div class="pf-cat">E-Commerce</div></div>
+      <div class="platform-card" onclick="showPlat(this,'slack')"><div class="pf-emoji">💬</div><div class="pf-name">Slack</div><div class="pf-cat">Team Messaging</div></div>
+      <div class="platform-card" onclick="showPlat(this,'sf')"><div class="pf-emoji">📈</div><div class="pf-name">Salesforce</div><div class="pf-cat">CRM Enterprise</div></div>
     </div>
-  </div>
-</section>
-
-<!-- ===== CONTOH SAAS ===== -->
-<section id="contoh">
-  <div class="section-title">Ekosistem SaaS</div>
-  <p class="section-sub">Aplikasi SaaS yang mungkin sudah kamu pakai sehari-hari</p>
-
-  <div class="apps-grid">
-    <div class="app-item"><div class="app-emoji">📧</div><div class="app-name">Gmail</div><div class="app-cat">Email & Komunikasi</div></div>
-    <div class="app-item"><div class="app-emoji">📁</div><div class="app-name">Google Drive</div><div class="app-cat">Penyimpanan Cloud</div></div>
-    <div class="app-item"><div class="app-emoji">📊</div><div class="app-name">Google Sheets</div><div class="app-cat">Spreadsheet Online</div></div>
-    <div class="app-item"><div class="app-emoji">🤝</div><div class="app-name">Zoom</div><div class="app-cat">Video Conference</div></div>
-    <div class="app-item"><div class="app-emoji">📋</div><div class="app-name">Trello</div><div class="app-cat">Manajemen Proyek</div></div>
-    <div class="app-item"><div class="app-emoji">💬</div><div class="app-name">Slack</div><div class="app-cat">Team Messaging</div></div>
-    <div class="app-item"><div class="app-emoji">🎨</div><div class="app-name">Canva</div><div class="app-cat">Desain Grafis</div></div>
-    <div class="app-item"><div class="app-emoji">📝</div><div class="app-name">Notion</div><div class="app-cat">Produktivitas</div></div>
-    <div class="app-item"><div class="app-emoji">📈</div><div class="app-name">Salesforce</div><div class="app-cat">CRM Enterprise</div></div>
-    <div class="app-item"><div class="app-emoji">🏢</div><div class="app-name">Office 365</div><div class="app-cat">Produktivitas Office</div></div>
-    <div class="app-item"><div class="app-emoji">🛒</div><div class="app-name">Shopify</div><div class="app-cat">E-Commerce</div></div>
-    <div class="app-item"><div class="app-emoji">🔐</div><div class="app-name">1Password</div><div class="app-cat">Password Manager</div></div>
-  </div>
-
-  <div class="card">
-    <div class="card-label">Studi Kasus Nyata</div>
-    <h2>Transformasi Digital dengan SaaS</h2>
-    <p>Sebuah startup dengan 20 karyawan membutuhkan sistem email, penyimpanan, dan kolaborasi dokumen. Bandingkan dua opsi:</p>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px">
-      <div style="background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.3); border-radius:10px; padding:16px">
-        <p style="color:#ef4444; font-weight:700; margin-bottom:10px">🏗️ On-Premise</p>
-        <ul style="list-style:none; font-size:13px; color:#94a3b8; line-height:2">
-          <li>• Beli server Rp 80 juta</li>
-          <li>• Instalasi 2–4 minggu</li>
-          <li>• IT Admin fulltime</li>
-          <li>• Maintenance berkala</li>
-          <li>• Tidak bisa remote</li>
-        </ul>
-      </div>
-      <div style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.3); border-radius:10px; padding:16px">
-        <p style="color:#10b981; font-weight:700; margin-bottom:10px">☁️ SaaS (Google Workspace)</p>
-        <ul style="list-style:none; font-size:13px; color:#94a3b8; line-height:2">
-          <li>• Rp 140rb/user/bulan</li>
-          <li>• Aktif dalam 1 jam</li>
-          <li>• Zero maintenance</li>
-          <li>• Update otomatis</li>
-          <li>• Akses dari mana saja</li>
-        </ul>
-      </div>
+    <div class="platform-detail" id="plat-detail"></div>
+    <div class="section-label">Simulasi — Seberapa Cepat Bisa Aktif?</div>
+    <div class="compare-race">
+      <div class="race-title">⚡ Perbandingan Deployment Time</div>
+      <div class="race-label">ON-PREMISE</div>
+      <div class="race-bar-wrap"><div class="race-bar-bg"><div class="race-bar-fill" id="bar-op" style="width:0%;background:linear-gradient(90deg,#e82e1a,#ff6b55)">Beli server + install + konfigurasi...</div></div><div class="race-val" id="val-op" style="color:var(--red)">0</div></div>
+      <div class="race-label">SAAS</div>
+      <div class="race-bar-wrap"><div class="race-bar-bg"><div class="race-bar-fill" id="bar-saas" style="width:0%;background:linear-gradient(90deg,#1a9e5c,#4ae88c)">Daftar → konfigurasi → aktif!</div></div><div class="race-val" id="val-saas" style="color:var(--green)">0</div></div>
+      <button class="race-btn" onclick="runRace()">▶ Jalankan Simulasi</button>
+    </div>
+    <div class="section-label">Mini Kuis — Pertemuan 3</div>
+    <div id="kuis3" class="kuis-wrap">
+      <div class="q-prog" id="prog3"></div>
+      <div class="q-card active" data-q="0"><div class="q-num">P3 · SOAL 01/02</div><div class="q-text">Startup butuh email bisnis (@domain), storage shared, dan Google Docs. Platform SaaS paling tepat?</div><div class="q-opts"><button class="q-opt" onclick="jawab(this,false,0,'k3')">A. Shopify</button><button class="q-opt" onclick="jawab(this,true,0,'k3')">B. Google Workspace</button><button class="q-opt" onclick="jawab(this,false,0,'k3')">C. Salesforce</button><button class="q-opt" onclick="jawab(this,false,0,'k3')">D. Zoom</button></div><div class="q-fb"></div><button class="q-next" onclick="nextKuis(1,'k3')">Soal Berikutnya →</button></div>
+      <div class="q-card" data-q="1"><div class="q-num">P3 · SOAL 02/02</div><div class="q-text">Deployment time SaaS dibanding On-Premise biasanya...</div><div class="q-opts"><button class="q-opt" onclick="jawab(this,false,1,'k3')">A. Sama saja, keduanya butuh berhari-hari</button><button class="q-opt" onclick="jawab(this,false,1,'k3')">B. SaaS lebih lambat karena perlu konfigurasi cloud</button><button class="q-opt" onclick="jawab(this,true,1,'k3')">C. SaaS jauh lebih cepat — aktif dalam hitungan jam</button><button class="q-opt" onclick="jawab(this,false,1,'k3')">D. On-Premise lebih cepat karena tidak butuh internet</button></div><div class="q-fb"></div><button class="q-next" onclick="selesaiKuis('k3')">Lihat Hasil →</button></div>
+      <div class="score-wrap" id="score-k3"><div class="score-big" id="snum-k3">0/2</div><div class="score-sub">Skor Pertemuan 3</div><div class="score-msg" id="smsg-k3"></div><button class="score-act" onclick="resetKuis('k3')">Ulangi</button></div>
     </div>
   </div>
-</section>
+</div>
 
-<!-- ===== FLASHCARD ===== -->
-<section id="flashcard">
-  <div class="section-title">Flashcard Konsep</div>
-  <p class="section-sub">Klik kartu untuk membalik dan lihat jawabannya</p>
+<!-- PERTEMUAN 4 -->
+<div class="page" id="p4">
+  <div class="page-hero">
+    <div class="hero-eyebrow">Pertemuan 4 · 2 × 45 Menit</div>
+    <div class="hero-title">Design Solution 🗺️</div>
+    <div class="hero-desc">Pahami langkah implementasi SaaS secara prosedural — dari persiapan, konfigurasi RBAC, hingga integrasi API.</div>
+    <div class="hero-sintaks"><span class="sintaks-chip active-s">S2 · Design</span><span class="sintaks-chip active-s">S4 · Monitor</span></div>
+  </div>
+  <div class="page-content">
+    <div class="section-label">3 Langkah Implementasi SaaS</div>
+    <div class="card">
+      <div class="prosedur-steps">
+        <div class="ps-item"><div class="ps-num">1</div><div class="ps-body"><div class="ps-focus">FOKUS: PERSIAPAN AKUN & LINGKUNGAN KERJA</div><div class="ps-title">Persiapan</div><ul class="ps-list"><li>Daftar akun pada platform SaaS yang dipilih via browser</li><li>Verifikasi identitas organisasi & pilih paket berlangganan paling efisien</li><li>Siapkan perangkat dan koneksi internet yang stabil</li></ul></div></div>
+        <div class="ps-item"><div class="ps-num" style="border-color:var(--orange);color:var(--orange)">2</div><div class="ps-body"><div class="ps-focus" style="color:var(--orange)">FOKUS: KONFIGURASI SESUAI KEBUTUHAN KLIEN</div><div class="ps-title">Konfigurasi</div><ul class="ps-list"><li>Atur profil organisasi (Nama, Logo, Kontak) di dashboard platform</li><li><strong>Kelola hak akses via RBAC</strong> — buat akun admin, staff, klien dengan izin yang tepat</li><li>Setup fitur utama sesuai Amplop Misi (folder, database, dll)</li></ul></div></div>
+        <div class="ps-item"><div class="ps-num" style="border-color:var(--green);color:var(--green)">3</div><div class="ps-body" style="padding-bottom:0"><div class="ps-focus" style="color:var(--green)">FOKUS: INTEGRASI ANTAR LAYANAN</div><div class="ps-title">Integrasi</div><ul class="ps-list"><li>Aktifkan <strong>API Key</strong> atau <strong>Webhook URL</strong> di menu developer platform SaaS</li><li>Gunakan <strong>Postman</strong> untuk uji apakah data (JSON) berhasil dikirim antar aplikasi</li><li>Jelaskan alur: data dari App A (Google Form) otomatis masuk ke App B (Trello)</li></ul></div></div>
+      </div>
+    </div>
+    <div class="section-label">Konsep Kunci — Klik untuk Pahami</div>
+    <div class="konsep-grid">
+      <div class="konsep-card blue" onclick="toggleKonsep(this)"><div class="konsep-icon">🔐</div><div class="konsep-term">RBAC</div><div class="konsep-def">Role-Based Access Control — atur siapa boleh akses apa berdasarkan perannya.</div><div class="konsep-expand">Contoh Nyata ↓</div><div class="konsep-extra">Admin bisa hapus data. Staff hanya bisa edit. Klien hanya bisa lihat. Tanpa RBAC, semua orang bisa akses semua data — sangat berbahaya!</div></div>
+      <div class="konsep-card orange" onclick="toggleKonsep(this)"><div class="konsep-icon">🔑</div><div class="konsep-term">API Key</div><div class="konsep-def">Kunci rahasia untuk mengidentifikasi siapa yang mengakses layanan SaaS secara programatik.</div><div class="konsep-expand">Analogi ↓</div><div class="konsep-extra">Seperti kartu akses gedung — hanya yang punya kartu (API Key) bisa masuk. Jangan bagikan ke sembarangan orang!</div></div>
+      <div class="konsep-card green" onclick="toggleKonsep(this)"><div class="konsep-icon">🪝</div><div class="konsep-term">Webhook</div><div class="konsep-def">Notifikasi otomatis yang dikirim aplikasi A ke aplikasi B saat suatu event terjadi.</div><div class="konsep-expand">Contoh ↓</div><div class="konsep-extra">Google Form diisi → Webhook otomatis kirim data ke Trello → Kartu tugas baru dibuat tanpa klik manual!</div></div>
+    </div>
+    <div class="section-label">Mini Kuis — Pertemuan 4</div>
+    <div id="kuis4" class="kuis-wrap">
+      <div class="q-prog" id="prog4"></div>
+      <div class="q-card active" data-q="0"><div class="q-num">P4 · SOAL 01/02</div><div class="q-text">Tujuan utama RBAC dalam konfigurasi SaaS adalah...</div><div class="q-opts"><button class="q-opt" onclick="jawab(this,false,0,'k4')">A. Mempercepat koneksi internet</button><button class="q-opt" onclick="jawab(this,true,0,'k4')">B. Mengatur hak akses per peran agar data tetap aman</button><button class="q-opt" onclick="jawab(this,false,0,'k4')">C. Mengurangi biaya berlangganan</button><button class="q-opt" onclick="jawab(this,false,0,'k4')">D. Mengganti password semua pengguna</button></div><div class="q-fb"></div><button class="q-next" onclick="nextKuis(1,'k4')">Soal Berikutnya →</button></div>
+      <div class="q-card" data-q="1"><div class="q-num">P4 · SOAL 02/02</div><div class="q-text">Postman digunakan dalam integrasi SaaS untuk...</div><div class="q-opts"><button class="q-opt" onclick="jawab(this,false,1,'k4')">A. Membuat tampilan antarmuka aplikasi</button><button class="q-opt" onclick="jawab(this,false,1,'k4')">B. Mendaftar akun baru di platform SaaS</button><button class="q-opt" onclick="jawab(this,true,1,'k4')">C. Menguji apakah data JSON berhasil dikirim via API</button><button class="q-opt" onclick="jawab(this,false,1,'k4')">D. Menghitung estimasi biaya berlangganan</button></div><div class="q-fb"></div><button class="q-next" onclick="selesaiKuis('k4')">Lihat Hasil →</button></div>
+      <div class="score-wrap" id="score-k4"><div class="score-big" id="snum-k4">0/2</div><div class="score-sub">Skor Pertemuan 4</div><div class="score-msg" id="smsg-k4"></div><button class="score-act" onclick="resetKuis('k4')">Ulangi</button></div>
+    </div>
+  </div>
+</div>
 
-  <div class="flip-grid">
-    <div class="flip-card" onclick="this.classList.toggle('flipped')">
-      <div class="flip-inner">
-        <div class="flip-front"><div class="flip-emoji">☁️</div><div class="flip-q">Apa kepanjangan SaaS?</div><div class="flip-hint">klik untuk jawaban</div></div>
-        <div class="flip-back"><div class="flip-a"><strong>Software as a Service</strong> — Layanan perangkat lunak berbasis cloud yang diakses via internet.</div></div>
-      </div>
+<!-- PERTEMUAN 5 -->
+<div class="page" id="p5">
+  <div class="page-hero">
+    <div class="hero-eyebrow">Pertemuan 5 · 2 × 45 Menit</div>
+    <div class="hero-title">Analisis & Finalisasi 📊</div>
+    <div class="hero-desc">Bandingkan biaya SaaS vs On-Premise, susun argumen efisiensi, dan finalkan proposal solusimu.</div>
+    <div class="hero-sintaks"><span class="sintaks-chip active-s">S4 · Monitor</span><span class="sintaks-chip active-s">S5 · Assess</span></div>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Analisis Biaya — SaaS vs On-Premise</div>
+    <div class="cost-compare">
+      <div class="cost-col onprem"><div class="cost-header"><div class="cost-icon">🏗️</div><div class="cost-name">On-Premise</div></div><div class="cost-item"><span class="cost-key">Server fisik</span><span class="cost-val">Rp 80 juta</span></div><div class="cost-item"><span class="cost-key">Waktu setup</span><span class="cost-val">2–4 minggu</span></div><div class="cost-item"><span class="cost-key">IT Admin</span><span class="cost-val">Fulltime</span></div><div class="cost-item"><span class="cost-key">Maintenance/tahun</span><span class="cost-val">~Rp 20 juta</span></div><div class="cost-item"><span class="cost-key">Update software</span><span class="cost-val">Manual</span></div><div class="cost-item"><span class="cost-key">Akses remote</span><span class="cost-val">Terbatas</span></div></div>
+      <div class="cost-col saas-col"><div class="cost-header"><div class="cost-icon">☁️</div><div class="cost-name">SaaS (Google Workspace)</div></div><div class="cost-item"><span class="cost-key">Biaya awal</span><span class="cost-val">Rp 0</span></div><div class="cost-item"><span class="cost-key">Waktu setup</span><span class="cost-val">1–2 jam</span></div><div class="cost-item"><span class="cost-key">IT Admin</span><span class="cost-val">Tidak wajib</span></div><div class="cost-item"><span class="cost-key">Biaya/user/bulan</span><span class="cost-val">Rp 140 rb</span></div><div class="cost-item"><span class="cost-key">Update software</span><span class="cost-val">Otomatis</span></div><div class="cost-item"><span class="cost-key">Akses remote</span><span class="cost-val">Dari mana saja</span></div></div>
     </div>
-    <div class="flip-card" onclick="this.classList.toggle('flipped')">
-      <div class="flip-inner">
-        <div class="flip-front"><div class="flip-emoji">🏢</div><div class="flip-q">Apa itu Multi-tenancy?</div><div class="flip-hint">klik untuk jawaban</div></div>
-        <div class="flip-back"><div class="flip-a">Satu infrastruktur digunakan oleh <strong>banyak pelanggan</strong> (tenant) secara bersamaan dengan data yang terisolasi.</div></div>
-      </div>
+    <div class="section-label">Keuntungan & Keterbatasan SaaS</div>
+    <div class="konsep-grid">
+      <div class="konsep-card green" onclick="toggleKonsep(this)"><div class="konsep-icon">✅</div><div class="konsep-term">Keuntungan SaaS</div><div class="konsep-def">Deploy cepat, zero maintenance, biaya terprediksi, akses dari mana saja, update otomatis.</div><div class="konsep-expand">Untuk Analisis ROI ↓</div><div class="konsep-extra">Tidak ada biaya server awal besar, tidak butuh IT admin khusus, skalabilitas mudah. ROI terlihat lebih cepat dibanding investasi On-Premise.</div></div>
+      <div class="konsep-card orange" onclick="toggleKonsep(this)"><div class="konsep-icon">⚠️</div><div class="konsep-term">Keterbatasan SaaS</div><div class="konsep-def">Bergantung internet, vendor lock-in, kustomisasi terbatas, data di server vendor.</div><div class="konsep-expand">Yang Perlu Dipertimbangkan ↓</div><div class="konsep-extra">Pastikan SLA vendor jelas — uptime berapa persen? Enkripsi seperti apa? Bisa ekspor data jika pindah vendor? Ini penting untuk presentasi!</div></div>
     </div>
-    <div class="flip-card" onclick="this.classList.toggle('flipped')">
-      <div class="flip-inner">
-        <div class="flip-front"><div class="flip-emoji">🔄</div><div class="flip-q">Perbedaan IaaS, PaaS, SaaS?</div><div class="flip-hint">klik untuk jawaban</div></div>
-        <div class="flip-back"><div class="flip-a"><strong>IaaS</strong> = Infrastruktur. <strong>PaaS</strong> = Platform dev. <strong>SaaS</strong> = Aplikasi siap pakai. Semakin ke SaaS, semakin banyak dikelola vendor.</div></div>
-      </div>
-    </div>
-    <div class="flip-card" onclick="this.classList.toggle('flipped')">
-      <div class="flip-inner">
-        <div class="flip-front"><div class="flip-emoji">📡</div><div class="flip-q">Apa itu API dalam konteks SaaS?</div><div class="flip-hint">klik untuk jawaban</div></div>
-        <div class="flip-back"><div class="flip-a"><strong>Application Programming Interface</strong> — Jembatan yang memungkinkan dua aplikasi SaaS berbeda saling berkomunikasi dan berbagi data.</div></div>
-      </div>
-    </div>
-    <div class="flip-card" onclick="this.classList.toggle('flipped')">
-      <div class="flip-inner">
-        <div class="flip-front"><div class="flip-emoji">🔒</div><div class="flip-q">Apa risiko terbesar SaaS?</div><div class="flip-hint">klik untuk jawaban</div></div>
-        <div class="flip-back"><div class="flip-a"><strong>Vendor lock-in</strong> dan <strong>ketergantungan internet</strong>. Juga kekhawatiran privasi karena data tersimpan di server vendor.</div></div>
-      </div>
-    </div>
-    <div class="flip-card" onclick="this.classList.toggle('flipped')">
-      <div class="flip-inner">
-        <div class="flip-front"><div class="flip-emoji">💰</div><div class="flip-q">Model bisnis SaaS?</div><div class="flip-hint">klik untuk jawaban</div></div>
-        <div class="flip-back"><div class="flip-a"><strong>Subscription (berlangganan)</strong> — Bayar per bulan atau per tahun berdasarkan jumlah pengguna atau fitur yang digunakan.</div></div>
+    <div class="section-label">Checklist Final Proposal</div>
+    <div class="card"><div class="card-label">Pastikan Proposal Kelompokmu Mencakup</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+        <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:14px;color:var(--ink2)"><input type="checkbox" style="margin-top:3px;accent-color:var(--blue)"><span>Identifikasi masalah utama dari Amplop Misi</span></label>
+        <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:14px;color:var(--ink2)"><input type="checkbox" style="margin-top:3px;accent-color:var(--blue)"><span>Pemilihan platform SaaS + alasan (sesuai kebutuhan & anggaran)</span></label>
+        <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:14px;color:var(--ink2)"><input type="checkbox" style="margin-top:3px;accent-color:var(--blue)"><span>Langkah implementasi: Persiapan → Konfigurasi (RBAC) → Integrasi (API/Webhook)</span></label>
+        <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:14px;color:var(--ink2)"><input type="checkbox" style="margin-top:3px;accent-color:var(--blue)"><span>Analisis biaya & efisiensi (SaaS vs On-Premise, deployment time)</span></label>
+        <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:14px;color:var(--ink2)"><input type="checkbox" style="margin-top:3px;accent-color:var(--blue)"><span>Timeline kerja dan pembagian tugas anggota kelompok</span></label>
+        <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:14px;color:var(--ink2)"><input type="checkbox" style="margin-top:3px;accent-color:var(--blue)"><span>Slide presentasi (minimal 5 slide) siap untuk pitching</span></label>
       </div>
     </div>
   </div>
-</section>
+</div>
 
-<!-- ===== SKENARIO ===== -->
-<section id="skenario">
-  <div class="section-title">Skenario Pertanyaan Pemantik</div>
-  <p class="section-sub">Gunakan skenario ini sebagai bahan diskusi kelompok di kelas</p>
-
-  <div class="scenario-card">
-    <div class="scenario-title">🧩 SKENARIO 1 — Startup Problem</div>
-    <div class="scenario-text">"Bayangkan sebuah startup dengan <strong>20 karyawan</strong> membutuhkan sistem email, penyimpanan data, dan kolaborasi dokumen — namun <strong>tidak memiliki anggaran untuk server fisik</strong>. Sebagai IT Consultant, solusi apa yang paling efisien dan mengapa?"</div>
+<!-- PERTEMUAN 6 -->
+<div class="page" id="p6">
+  <div class="page-hero">
+    <div class="hero-eyebrow">Pertemuan 6 · 2 × 45 Menit</div>
+    <div class="hero-title">Presentasi & Refleksi 🏆</div>
+    <div class="hero-desc">Pitching solusi sebagai IT Consultant, jawab pertanyaan "klien", dan refleksikan pengalaman belajarmu.</div>
+    <div class="hero-sintaks"><span class="sintaks-chip active-s">S5 · Assess</span><span class="sintaks-chip active-s">S6 · Evaluate</span></div>
   </div>
-
-  <div class="scenario-card">
-    <div class="scenario-title">🧩 SKENARIO 2 — Efisiensi Operasional</div>
-    <div class="scenario-text">"Sebuah perusahaan manufaktur menggunakan sistem ERP on-premise yang sudah 10 tahun. Biaya perawatan terus meningkat dan tim IT kewalahan. <strong>Mengapa SaaS dianggap lebih menguntungkan secara operasional</strong> dibandingkan mempertahankan sistem lama?"</div>
-  </div>
-
-  <div class="scenario-card">
-    <div class="scenario-title">🧩 SKENARIO 3 — Keamanan Data</div>
-    <div class="scenario-text">"Seorang CEO bertanya: 'Kalau data perusahaan kita ada di server orang lain, <strong>seberapa amannya?</strong>' Jelaskan bagaimana vendor SaaS menjaga keamanan data dan apa yang harus diperiksa sebelum memilih provider SaaS."</div>
-  </div>
-
-  <div class="card">
-    <div class="card-label">Jadwal Pembelajaran</div>
-    <h2>6 Pertemuan — Alur Belajar</h2>
-    <div class="timeline" style="margin-top:20px">
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-meeting">PERTEMUAN 1 & 2</div>
-        <div class="tl-title">Fondasi Cloud Computing</div>
-        <div class="tl-desc">Mengenal konsep IaaS, PaaS, SaaS. Diskusi pertanyaan pemantik. Pre-test diagnostik via Quizizz.</div>
+  <div class="page-content">
+    <div class="section-label">Tips Pitching IT Consultant</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:24px">
+      <div class="card" style="border-top:3px solid var(--blue)"><div style="font-size:22px;margin-bottom:8px">🎯</div><div style="font-size:14px;font-weight:800;margin-bottom:6px">Fokus pada Masalah</div><div style="font-size:13px;color:var(--muted)">Mulai dengan menjelaskan masalah klien — bukan langsung solusi. Klien harus merasa "masalah saya dipahami".</div></div>
+      <div class="card" style="border-top:3px solid var(--orange)"><div style="font-size:22px;margin-bottom:8px">💡</div><div style="font-size:14px;font-weight:800;margin-bottom:6px">Data, Bukan Opini</div><div style="font-size:13px;color:var(--muted)">Gunakan angka nyata — deployment time, biaya per user, estimasi penghematan. Data lebih meyakinkan.</div></div>
+      <div class="card" style="border-top:3px solid var(--green)"><div style="font-size:22px;margin-bottom:8px">🔐</div><div style="font-size:14px;font-weight:800;margin-bottom:6px">Jawab Kekhawatiran</div><div style="font-size:13px;color:var(--muted)">Antisipasi pertanyaan keamanan data. Jelaskan RBAC, enkripsi, dan SLA vendor yang dipilih.</div></div>
+      <div class="card" style="border-top:3px solid var(--yellow)"><div style="font-size:22px;margin-bottom:8px">🤝</div><div style="font-size:14px;font-weight:800;margin-bottom:6px">Percaya Diri</div><div style="font-size:13px;color:var(--muted)">Kamu sudah riset, analisis, dan rancang solusinya. Presentasikan dengan keyakinan!</div></div>
+    </div>
+    <div class="section-label">Lembar Refleksi — Isi Setelah Presentasi</div>
+    <div class="card"><div class="card-label">Refleksi Mandiri</div>
+      <div class="refleksi-wrap" style="margin-top:12px">
+        <div class="ref-card"><div class="ref-q">🎓 Konsep SaaS apa yang paling kamu pahami dari proyek ini?</div><textarea class="ref-input" placeholder="Tulis refleksimu..."></textarea></div>
+        <div class="ref-card"><div class="ref-q">💡 Hal apa yang paling menantang selama pengerjaan proyek?</div><textarea class="ref-input" placeholder="Tulis refleksimu..."></textarea></div>
+        <div class="ref-card"><div class="ref-q">🤝 Bagaimana kolaborasi timmu — apa yang bisa diperbaiki?</div><textarea class="ref-input" placeholder="Tulis refleksimu..."></textarea></div>
+        <div class="ref-card"><div class="ref-q">🚀 Jika mengulang, apa yang akan kamu lakukan berbeda?</div><textarea class="ref-input" placeholder="Tulis refleksimu..."></textarea></div>
       </div>
-      <div class="tl-item">
-        <div class="tl-dot" style="background:var(--accent2)"></div>
-        <div class="tl-meeting">PERTEMUAN 3</div>
-        <div class="tl-title">Investigasi Masalah (LKPD Fase 1)</div>
-        <div class="tl-desc">Menerima "Amplop Misi" berisi studi kasus organisasi. Kelompok menganalisis kebutuhan dan mengidentifikasi solusi SaaS.</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot" style="background:var(--accent2)"></div>
-        <div class="tl-meeting">PERTEMUAN 4 & 5</div>
-        <div class="tl-title">Eksplorasi & Perencanaan (LKPD Fase 2 & 3)</div>
-        <div class="tl-desc">Menyusun langkah implementasi SaaS secara prosedural. Analisis biaya vs efisiensi On-Premise vs SaaS.</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot" style="background:var(--accent3)"></div>
-        <div class="tl-meeting">PERTEMUAN 6</div>
-        <div class="tl-title">Pitching IT Consultant</div>
-        <div class="tl-desc">Presentasi solusi kepada "klien" (guru & kelas). Sesi tanya jawab kritis. Post-test sumatif.</div>
+    </div>
+    <div class="section-label">Rubrik Penilaian — Presentasi Final</div>
+    <div class="card">
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <thead><tr style="background:var(--bg)"><th style="padding:11px 14px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--muted);border-bottom:1px solid var(--border)">Aspek</th><th style="padding:11px 14px;text-align:center;font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--muted);border-bottom:1px solid var(--border)">Bobot</th><th style="padding:11px 14px;font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--green);border-bottom:1px solid var(--border)">Skor 4</th><th style="padding:11px 14px;font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--muted);border-bottom:1px solid var(--border)">Skor 1</th></tr></thead>
+          <tbody>
+            <tr><td style="padding:11px 14px;border-bottom:1px solid var(--border);font-weight:700">Analisis Masalah</td><td style="padding:11px 14px;border-bottom:1px solid var(--border);text-align:center;font-family:'JetBrains Mono',monospace;color:var(--blue)">20%</td><td style="padding:11px 14px;border-bottom:1px solid var(--border);color:var(--ink2)">Masalah tajam, kebutuhan lengkap</td><td style="padding:11px 14px;border-bottom:1px solid var(--border);color:var(--muted)">Tidak relevan</td></tr>
+            <tr><td style="padding:11px 14px;border-bottom:1px solid var(--border);font-weight:700">Ketepatan Solusi</td><td style="padding:11px 14px;border-bottom:1px solid var(--border);text-align:center;font-family:'JetBrains Mono',monospace;color:var(--blue)">20%</td><td style="padding:11px 14px;border-bottom:1px solid var(--border);color:var(--ink2)">Platform sangat spesifik menjawab semua kebutuhan misi</td><td style="padding:11px 14px;border-bottom:1px solid var(--border);color:var(--muted)">Platform tidak relevan</td></tr>
+            <tr><td style="padding:11px 14px;border-bottom:1px solid var(--border);font-weight:700">Logika Prosedural</td><td style="padding:11px 14px;border-bottom:1px solid var(--border);text-align:center;font-family:'JetBrains Mono',monospace;color:var(--blue)">25%</td><td style="padding:11px 14px;border-bottom:1px solid var(--border);color:var(--ink2)">Langkah detail, urut, RBAC & API jelas</td><td style="padding:11px 14px;border-bottom:1px solid var(--border);color:var(--muted)">Tidak logis</td></tr>
+            <tr><td style="padding:11px 14px;border-bottom:1px solid var(--border);font-weight:700">Analisis Efisiensi</td><td style="padding:11px 14px;border-bottom:1px solid var(--border);text-align:center;font-family:'JetBrains Mono',monospace;color:var(--blue)">25%</td><td style="padding:11px 14px;border-bottom:1px solid var(--border);color:var(--ink2)">ROI & deployment time didukung data nyata</td><td style="padding:11px 14px;border-bottom:1px solid var(--border);color:var(--muted)">Tidak bisa jelaskan efisiensi</td></tr>
+            <tr><td style="padding:11px 14px;font-weight:700">Kerjasama Tim</td><td style="padding:11px 14px;text-align:center;font-family:'JetBrains Mono',monospace;color:var(--blue)">10%</td><td style="padding:11px 14px;color:var(--ink2)">Semua anggota aktif, pembagian jelas</td><td style="padding:11px 14px;color:var(--muted)">Tidak ada kerjasama</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
-</section>
-
-<!-- ===== KUIS ===== -->
-<section id="kuis">
-  <div class="section-title">Mini Kuis SaaS</div>
-  <p class="section-sub">Uji pemahamanmu! 8 soal pilihan ganda seputar konsep SaaS</p>
-
-  <div class="quiz-container">
-    <div class="quiz-progress" id="quiz-progress"></div>
-
-    <div class="question-card active" data-q="0">
-      <div class="q-number">SOAL 01 / 08</div>
-      <div class="q-text">Apa yang membedakan SaaS dari model layanan cloud lainnya (IaaS dan PaaS)?</div>
-      <div class="options">
-        <button class="option" onclick="answer(this, false, 0)">A. SaaS menyediakan infrastruktur virtual kepada pengguna</button>
-        <button class="option" onclick="answer(this, false, 0)">B. SaaS hanya dapat diakses dari komputer desktop</button>
-        <button class="option" onclick="answer(this, true, 0)">C. SaaS menyediakan aplikasi siap pakai yang dikelola sepenuhnya oleh vendor</button>
-        <button class="option" onclick="answer(this, false, 0)">D. SaaS mengharuskan pengguna menginstall software secara lokal</button>
-      </div>
-      <div class="feedback"></div>
-      <button class="btn-next" onclick="nextQ(1)">SOAL BERIKUTNYA →</button>
-    </div>
-
-    <div class="question-card" data-q="1">
-      <div class="q-number">SOAL 02 / 08</div>
-      <div class="q-text">Sebuah startup menggunakan Google Workspace untuk email dan dokumen bersama. Ini adalah contoh dari...</div>
-      <div class="options">
-        <button class="option" onclick="answer(this, false, 1)">A. Infrastructure as a Service</button>
-        <button class="option" onclick="answer(this, false, 1)">B. Platform as a Service</button>
-        <button class="option" onclick="answer(this, true, 1)">C. Software as a Service</button>
-        <button class="option" onclick="answer(this, false, 1)">D. On-Premise Solution</button>
-      </div>
-      <div class="feedback"></div>
-      <button class="btn-next" onclick="nextQ(2)">SOAL BERIKUTNYA →</button>
-    </div>
-
-    <div class="question-card" data-q="2">
-      <div class="q-number">SOAL 03 / 08</div>
-      <div class="q-text">Konsep "multi-tenancy" dalam SaaS berarti...</div>
-      <div class="options">
-        <button class="option" onclick="answer(this, true, 2)">A. Satu infrastruktur melayani banyak pelanggan secara bersamaan dengan data terisolasi</button>
-        <button class="option" onclick="answer(this, false, 2)">B. Setiap pelanggan memiliki server fisik tersendiri</button>
-        <button class="option" onclick="answer(this, false, 2)">C. Software hanya bisa digunakan oleh satu pengguna dalam satu waktu</button>
-        <button class="option" onclick="answer(this, false, 2)">D. Data semua pengguna digabung dan bisa diakses bersama</button>
-      </div>
-      <div class="feedback"></div>
-      <button class="btn-next" onclick="nextQ(3)">SOAL BERIKUTNYA →</button>
-    </div>
-
-    <div class="question-card" data-q="3">
-      <div class="q-number">SOAL 04 / 08</div>
-      <div class="q-text">Manakah yang merupakan KETERBATASAN dari SaaS dibandingkan On-Premise?</div>
-      <div class="options">
-        <button class="option" onclick="answer(this, false, 3)">A. Biaya awal yang lebih tinggi</button>
-        <button class="option" onclick="answer(this, false, 3)">B. Memerlukan tim IT yang besar untuk maintenance</button>
-        <button class="option" onclick="answer(this, true, 3)">C. Ketergantungan pada koneksi internet dan vendor</button>
-        <button class="option" onclick="answer(this, false, 3)">D. Tidak dapat diakses dari perangkat mobile</button>
-      </div>
-      <div class="feedback"></div>
-      <button class="btn-next" onclick="nextQ(4)">SOAL BERIKUTNYA →</button>
-    </div>
-
-    <div class="question-card" data-q="4">
-      <div class="q-number">SOAL 05 / 08</div>
-      <div class="q-text">Dalam arsitektur SaaS, lapisan mana yang DIKELOLA OLEH PENGGUNA?</div>
-      <div class="options">
-        <button class="option" onclick="answer(this, false, 4)">A. Server dan jaringan fisik</button>
-        <button class="option" onclick="answer(this, false, 4)">B. Database dan penyimpanan data</button>
-        <button class="option" onclick="answer(this, true, 4)">C. Tidak ada — semua dikelola vendor</button>
-        <button class="option" onclick="answer(this, false, 4)">D. Sistem operasi dan middleware</button>
-      </div>
-      <div class="feedback"></div>
-      <button class="btn-next" onclick="nextQ(5)">SOAL BERIKUTNYA →</button>
-    </div>
-
-    <div class="question-card" data-q="5">
-      <div class="q-number">SOAL 06 / 08</div>
-      <div class="q-text">Model bisnis SaaS umumnya menggunakan sistem pembayaran...</div>
-      <div class="options">
-        <button class="option" onclick="answer(this, false, 5)">A. Beli putus satu kali untuk selamanya</button>
-        <button class="option" onclick="answer(this, true, 5)">B. Berlangganan (subscription) per bulan atau per tahun</button>
-        <button class="option" onclick="answer(this, false, 5)">C. Bayar per fitur yang digunakan satu kali</button>
-        <button class="option" onclick="answer(this, false, 5)">D. Gratis sepenuhnya tanpa biaya apapun</button>
-      </div>
-      <div class="feedback"></div>
-      <button class="btn-next" onclick="nextQ(6)">SOAL BERIKUTNYA →</button>
-    </div>
-
-    <div class="question-card" data-q="6">
-      <div class="q-number">SOAL 07 / 08</div>
-      <div class="q-text">Sebuah developer ingin membangun aplikasi web tanpa mengelola infrastruktur server. Model cloud yang paling tepat adalah...</div>
-      <div class="options">
-        <button class="option" onclick="answer(this, false, 6)">A. SaaS — karena langsung bisa deploy aplikasi</button>
-        <button class="option" onclick="answer(this, true, 6)">B. PaaS — karena menyediakan platform development tanpa kelola server</button>
-        <button class="option" onclick="answer(this, false, 6)">C. IaaS — karena memberikan kontrol penuh infrastruktur</button>
-        <button class="option" onclick="answer(this, false, 6)">D. On-Premise — karena lebih murah untuk developer</button>
-      </div>
-      <div class="feedback"></div>
-      <button class="btn-next" onclick="nextQ(7)">SOAL BERIKUTNYA →</button>
-    </div>
-
-    <div class="question-card" data-q="7">
-      <div class="q-number">SOAL 08 / 08</div>
-      <div class="q-text">Aplikasi manakah yang BUKAN termasuk contoh SaaS?</div>
-      <div class="options">
-        <button class="option" onclick="answer(this, false, 7)">A. Gmail</button>
-        <button class="option" onclick="answer(this, false, 7)">B. Canva</button>
-        <button class="option" onclick="answer(this, true, 7)">C. Microsoft Word yang diinstall di laptop</button>
-        <button class="option" onclick="answer(this, false, 7)">D. Zoom</button>
-      </div>
-      <div class="feedback"></div>
-      <button class="btn-next" onclick="showScore()">LIHAT HASIL →</button>
-    </div>
-
-    <div class="score-board" id="score-board">
-      <div class="score-number" id="final-score">0/8</div>
-      <div class="score-label">Skor Kuis SaaS</div>
-      <div class="score-msg" id="score-msg"></div>
-      <br><br>
-      <button class="btn" onclick="resetQuiz()">COBA LAGI</button>
-    </div>
-  </div>
-</section>
-
-<!-- ===== LKPD ===== -->
-<section id="lkpd">
-  <div class="section-title">LKPD — SaaS Solution Challenge</div>
-  <p class="section-sub">Lembar Kerja Peserta Didik interaktif sesuai modul ajar</p>
-
-  <div class="card" style="border-color: var(--accent2)">
-    <div class="card-label">Identitas</div>
-    <h2>Data Kelompok</h2>
-    <div style="display:flex; flex-direction:column; gap:12px; margin-top:14px">
-      <div>
-        <label style="font-size:12px; color:var(--muted); font-family:'Space Mono',monospace">NAMA KELOMPOK</label>
-        <input type="text" placeholder="Isi nama kelompok..." style="width:100%; background:var(--surface); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:6px; margin-top:6px; font-family:'Sora',sans-serif; font-size:14px">
-      </div>
-      <div>
-        <label style="font-size:12px; color:var(--muted); font-family:'Space Mono',monospace">STUDI KASUS YANG DIPILIH</label>
-        <select style="width:100%; background:var(--surface); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:6px; margin-top:6px; font-family:'Sora',sans-serif; font-size:14px">
-          <option value="">-- Pilih studi kasus --</option>
-          <option>Startup 20 karyawan butuh sistem email & storage</option>
-          <option>Sekolah SMK butuh sistem absensi digital</option>
-          <option>UMKM ingin buka toko online</option>
-          <option>Klinik kesehatan butuh rekam medis digital</option>
-        </select>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-label">Fase 1</div>
-    <h2>🔍 Investigasi Masalah</h2>
-    <div style="display:flex; flex-direction:column; gap:16px; margin-top:16px">
-      <div>
-        <label style="font-size:12px; color:var(--muted); font-family:'Space Mono',monospace">MASALAH UTAMA YANG DIHADAPI ORGANISASI</label>
-        <textarea placeholder="Tuliskan analisis masalah utama dari studi kasus kalian..." style="width:100%; background:var(--surface); border:1px solid var(--border); color:var(--text); padding:12px 14px; border-radius:6px; margin-top:6px; font-family:'Sora',sans-serif; font-size:14px; min-height:80px; resize:vertical; line-height:1.6"></textarea>
-      </div>
-      <div>
-        <label style="font-size:12px; color:var(--muted); font-family:'Space Mono',monospace; display:block; margin-bottom:10px">OPSI SOLUSI SaaS (Minimal 3)</label>
-        <div style="display:flex; flex-direction:column; gap:8px">
-          <input type="text" placeholder="Opsi 1: contoh Google Workspace untuk..." style="background:var(--surface); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:6px; font-family:'Sora',sans-serif; font-size:14px">
-          <input type="text" placeholder="Opsi 2: ..." style="background:var(--surface); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:6px; font-family:'Sora',sans-serif; font-size:14px">
-          <input type="text" placeholder="Opsi 3: ..." style="background:var(--surface); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:6px; font-family:'Sora',sans-serif; font-size:14px">
-          <input type="text" placeholder="Opsi 4 (opsional): ..." style="background:var(--surface); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:6px; font-family:'Sora',sans-serif; font-size:14px">
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-label">Fase 2</div>
-    <h2>🗺️ Perencanaan & Solusi Prosedural</h2>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:16px">Pilih satu SaaS terbaik dan susun langkah implementasinya:</p>
-    <div style="display:flex; flex-direction:column; gap:12px">
-      <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px">
-        <div style="font-family:'Space Mono',monospace; font-size:11px; color:var(--accent); margin-bottom:8px">LANGKAH 1 — PERSIAPAN</div>
-        <textarea placeholder="Contoh: Mendaftar akun, memilih paket berlangganan, mengundang anggota tim..." style="width:100%; background:transparent; border:none; color:var(--text); font-family:'Sora',sans-serif; font-size:14px; min-height:60px; resize:vertical; line-height:1.6; outline:none"></textarea>
-      </div>
-      <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px">
-        <div style="font-family:'Space Mono',monospace; font-size:11px; color:var(--accent2); margin-bottom:8px">LANGKAH 2 — KONFIGURASI</div>
-        <textarea placeholder="Contoh: Mengatur role pengguna, konfigurasi keamanan, setup domain email..." style="width:100%; background:transparent; border:none; color:var(--text); font-family:'Sora',sans-serif; font-size:14px; min-height:60px; resize:vertical; line-height:1.6; outline:none"></textarea>
-      </div>
-      <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px">
-        <div style="font-family:'Space Mono',monospace; font-size:11px; color:var(--accent3); margin-bottom:8px">LANGKAH 3 — INTEGRASI</div>
-        <textarea placeholder="Contoh: Menghubungkan dengan aplikasi lain via API, migrasi data dari sistem lama..." style="width:100%; background:transparent; border:none; color:var(--text); font-family:'Sora',sans-serif; font-size:14px; min-height:60px; resize:vertical; line-height:1.6; outline:none"></textarea>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-label">Fase 3</div>
-    <h2>💰 Analisis Biaya & Efisiensi</h2>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:16px">Bandingkan On-Premise vs SaaS yang kamu pilih:</p>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
-      <div>
-        <label style="font-size:12px; color:#ef4444; font-family:'Space Mono',monospace">KEUNTUNGAN SaaS</label>
-        <textarea placeholder="Tuliskan keunggulan SaaS untuk kasus ini..." style="width:100%; background:var(--surface); border:1px solid rgba(239,68,68,0.3); color:var(--text); padding:10px; border-radius:6px; margin-top:8px; font-family:'Sora',sans-serif; font-size:13px; min-height:100px; resize:vertical; line-height:1.6"></textarea>
-      </div>
-      <div>
-        <label style="font-size:12px; color:#10b981; font-family:'Space Mono',monospace">ESTIMASI EFISIENSI</label>
-        <textarea placeholder="Estimasi waktu deploy, penghematan biaya, dll..." style="width:100%; background:var(--surface); border:1px solid rgba(16,185,129,0.3); color:var(--text); padding:10px; border-radius:6px; margin-top:8px; font-family:'Sora',sans-serif; font-size:13px; min-height:100px; resize:vertical; line-height:1.6"></textarea>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-label">Rubrik Penilaian</div>
-    <h2>📊 Kriteria Penilaian</h2>
-    <table style="margin-top:16px">
-      <thead>
-        <tr>
-          <th>Aspek</th>
-          <th>Skor (1–4)</th>
-          <th>Indikator</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong style="color:#fff">Ketepatan Solusi</strong></td>
-          <td><span style="color:#10b981">__/4</span></td>
-          <td>Solusi SaaS sesuai dengan masalah di studi kasus</td>
-        </tr>
-        <tr>
-          <td><strong style="color:#fff">Logika Prosedural</strong></td>
-          <td><span style="color:#10b981">__/4</span></td>
-          <td>Langkah konfigurasi & integrasi ditulis urut dan masuk akal</td>
-        </tr>
-        <tr>
-          <td><strong style="color:#fff">Analisis Efisiensi</strong></td>
-          <td><span style="color:#10b981">__/4</span></td>
-          <td>Mampu menjelaskan perbandingan biaya/waktu dengan logis</td>
-        </tr>
-        <tr>
-          <td><strong style="color:#fff">Kerjasama Tim</strong></td>
-          <td><span style="color:#10b981">__/4</span></td>
-          <td>Pembagian tugas dalam kelompok terlihat jelas (Mandiri & Gotong Royong)</td>
-        </tr>
-        <tr style="background:rgba(0,212,255,0.05)">
-          <td><strong style="color:#00d4ff">TOTAL</strong></td>
-          <td><strong style="color:#00d4ff">__/16</strong></td>
-          <td style="color:#64748b">× 6.25 = Nilai akhir (max 100)</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<footer>
-  <span style="color:var(--accent)">■</span> Media Belajar SaaS · SMK Kelas XII Fase F · Tahun Ajaran 2025/2026
-</footer>
+</div>
 
 <script>
-// ===== TAB NAVIGATION =====
-function showTab(id) {
-  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  const tabs = document.querySelectorAll('.tab');
-  const labels = ['materi','model','contoh','flashcard','skenario','kuis','lkpd'];
-  tabs[labels.indexOf(id)].classList.add('active');
-}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.p-tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');const map={p0:0,p1:1,p2:2,p3:3,p4:4,p5:5,p6:6};document.querySelectorAll('.p-tab')[map[id]].classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
 
-// ===== MODEL CLOUD =====
-const modelData = {
-  iaas: {
-    color: '#f59e0b',
-    icon: '🏗️',
-    name: 'Infrastructure as a Service (IaaS)',
-    desc: 'Menyediakan infrastruktur komputasi virtual — server, storage, dan jaringan. Pengguna mengelola OS ke atas, vendor mengelola hardware.',
-    examples: 'Amazon EC2, Google Compute Engine, Microsoft Azure VM',
-    who: 'Developer & System Admin yang butuh kontrol penuh atas server'
-  },
-  paas: {
-    color: '#7c3aed',
-    icon: '🛠️',
-    name: 'Platform as a Service (PaaS)',
-    desc: 'Menyediakan platform lengkap untuk membangun, menjalankan, dan mengelola aplikasi tanpa perlu khawatir soal infrastruktur.',
-    examples: 'Google App Engine, Heroku, Firebase, Vercel',
-    who: 'Developer yang ingin fokus coding tanpa kelola server'
-  },
-  saas: {
-    color: '#10b981',
-    icon: '☁️',
-    name: 'Software as a Service (SaaS)',
-    desc: 'Aplikasi siap pakai yang diakses via internet. Semua pengelolaan (server, database, aplikasi) ada di sisi vendor.',
-    examples: 'Gmail, Google Drive, Zoom, Canva, Salesforce, Shopify',
-    who: 'End user & bisnis yang butuh solusi langsung pakai'
-  }
-};
+const kasusData={startup:{name:'Startup 20 Karyawan',icon:'📦',masalah:'Tidak ada anggaran server fisik. Tim tersebar di banyak lokasi. Butuh email bisnis, storage bersama, dan kolaborasi dokumen real-time.',tantangan:'Budget terbatas, tidak ada IT admin, harus onboarding cepat.',hint:'Google Workspace, Microsoft 365'},sekolah:{name:'SMK Digital',icon:'🏫',masalah:'Absensi masih manual — mudah rusak, sulit direkap. Guru tidak bisa akses data siswa dari rumah.',tantangan:'Banyak pengguna (guru+siswa+admin), akses aman per peran, anggaran pendidikan terbatas.',hint:'Notion, Google Workspace, atau platform manajemen sekolah'},umkm:{name:'UMKM Toko Online',icon:'🛍️',masalah:'Ingin jualan online tapi tidak bisa coding. Budget sangat terbatas, butuh solusi plug-and-play.',tantangan:'Zero teknis, butuh manajemen stok & pembayaran terintegrasi.',hint:'Shopify, Tokopedia Seller, atau platform e-commerce SaaS'},klinik:{name:'Klinik Kesehatan',icon:'🏥',masalah:'Rekam medis masih kertas — rentan hilang, sulit dicari, tidak bisa diakses dokter dari luar klinik.',tantangan:'Keamanan data sangat kritis, akses per role (dokter, perawat, admin), butuh enkripsi.',hint:'Platform rekam medis digital berbasis cloud dengan enkripsi end-to-end'}};
 
-function selectModel(type) {
-  document.querySelectorAll('.model-card').forEach(c => c.classList.remove('selected'));
-  event.currentTarget.classList.add('selected');
-  const d = modelData[type];
-  document.getElementById('model-content').innerHTML = `
-    <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px">
-      <span style="font-size:32px">${d.icon}</span>
-      <div>
-        <div class="card-label" style="color:${d.color}">${type.toUpperCase()}</div>
-        <h2 style="color:${d.color}">${d.name}</h2>
-      </div>
-    </div>
-    <p style="font-size:15px; line-height:1.8; color:#94a3b8; margin-bottom:16px">${d.desc}</p>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
-      <div style="background:rgba(255,255,255,0.03); border-radius:8px; padding:14px">
-        <div style="font-family:'Space Mono',monospace; font-size:10px; color:${d.color}; margin-bottom:8px">CONTOH LAYANAN</div>
-        <p style="font-size:13px; color:#cbd5e1">${d.examples}</p>
-      </div>
-      <div style="background:rgba(255,255,255,0.03); border-radius:8px; padding:14px">
-        <div style="font-family:'Space Mono',monospace; font-size:10px; color:${d.color}; margin-bottom:8px">COCOK UNTUK</div>
-        <p style="font-size:13px; color:#cbd5e1">${d.who}</p>
-      </div>
-    </div>
-  `;
-  document.getElementById('model-detail').style.display = 'block';
-}
+function pilihKasus(el,key){document.querySelectorAll('.amplop-card').forEach(c=>c.classList.remove('chosen'));el.classList.add('chosen');const d=kasusData[key];document.getElementById('kasus-content').innerHTML=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><span style="font-size:36px">${d.icon}</span><div><div style="font-size:18px;font-weight:800">${d.name}</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:3px">STUDI KASUS DIPILIH</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div style="background:var(--bg);border-radius:10px;padding:14px"><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:2px;margin-bottom:8px">MASALAH UTAMA</div><div style="font-size:13px;color:var(--ink2);line-height:1.6">${d.masalah}</div></div><div style="background:var(--bg);border-radius:10px;padding:14px"><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:2px;margin-bottom:8px">TANTANGAN</div><div style="font-size:13px;color:var(--ink2);line-height:1.6">${d.tantangan}</div></div></div><div style="margin-top:12px;padding:10px 14px;background:var(--blue-tint);border-radius:8px;font-size:13px;color:var(--blue)"><strong>Hint Platform:</strong> ${d.hint} — riset lebih lanjut di Pertemuan 3!</div>`;document.getElementById('kasus-detail').style.display='block';}
 
-// ===== QUIZ =====
-let scores = [];
-let totalQuestions = 8;
+const modelDetails={iaas:{rows:[{icon:'📱',label:'Aplikasi',sub:'Dikelola sendiri',cls:'kamu',owner:'KAMU'},{icon:'🗂️',label:'Data & Runtime',sub:'Dikelola sendiri',cls:'kamu',owner:'KAMU'},{icon:'🖥️',label:'Sistem Operasi',sub:'Dikelola sendiri',cls:'kamu',owner:'KAMU'},{icon:'⚡',label:'Virtualisasi',sub:'VM, Container',cls:'vendor-y',owner:'VENDOR'},{icon:'🌐',label:'Jaringan',sub:'Load balancer, firewall',cls:'vendor-y',owner:'VENDOR'},{icon:'🏗️',label:'Server & Storage',sub:'Hardware fisik',cls:'vendor-y',owner:'VENDOR'}],contoh:'Amazon EC2, Google Compute Engine, Azure VM',untuk:'System Admin & DevOps yang butuh kontrol penuh atas OS dan konfigurasi server.'},paas:{rows:[{icon:'📱',label:'Aplikasi',sub:'Kode buatanmu',cls:'kamu',owner:'KAMU'},{icon:'🗂️',label:'Data',sub:'Database aplikasimu',cls:'kamu',owner:'KAMU'},{icon:'⚙️',label:'Runtime & Framework',sub:'Node, Python, Java...',cls:'vendor-b',owner:'VENDOR'},{icon:'🖥️',label:'Sistem Operasi',sub:'Dikelola vendor',cls:'vendor-b',owner:'VENDOR'},{icon:'🌐',label:'Jaringan & Storage',sub:'Dikelola vendor',cls:'vendor-b',owner:'VENDOR'},{icon:'🏗️',label:'Server & Hardware',sub:'Dikelola vendor',cls:'vendor-b',owner:'VENDOR'}],contoh:'Heroku, Google App Engine, Firebase, Vercel, Netlify',untuk:'Developer yang ingin fokus coding — tidak mau repot urus server dan OS.'},saas:{rows:[{icon:'👤',label:'Antarmuka Pengguna',sub:'Tinggal login & pakai!',cls:'vendor',owner:'VENDOR'},{icon:'📱',label:'Aplikasi & Fitur',sub:'Semua dikelola vendor',cls:'vendor',owner:'VENDOR'},{icon:'🗂️',label:'Data & Database',sub:'Aman, terenkripsi',cls:'vendor',owner:'VENDOR'},{icon:'⚙️',label:'Runtime & OS',sub:'Dikelola vendor',cls:'vendor',owner:'VENDOR'},{icon:'🌐',label:'Jaringan',sub:'Dikelola vendor',cls:'vendor',owner:'VENDOR'},{icon:'🏗️',label:'Server & Hardware',sub:'Dikelola vendor',cls:'vendor',owner:'VENDOR'}],contoh:'Gmail, Google Workspace, Zoom, Canva, Notion, Salesforce, Shopify',untuk:'Semua orang & bisnis yang butuh solusi langsung pakai tanpa urusan infrastruktur.'}};
 
-const feedbacks = [
-  'Benar! SaaS menyediakan aplikasi siap pakai yang dikelola sepenuhnya oleh vendor — pengguna hanya butuh browser.',
-  'Tepat! Google Workspace (Gmail, Drive, Docs) adalah contoh klasik SaaS yang paling banyak digunakan.',
-  'Benar! Multi-tenancy = satu infrastruktur, banyak pelanggan, data masing-masing tetap terisolasi dan aman.',
-  'Benar! Ketergantungan internet dan risiko vendor lock-in adalah keterbatasan utama SaaS.',
-  'Tepat! Dalam SaaS, semua lapisan (dari hardware hingga aplikasi) dikelola oleh vendor cloud.',
-  'Benar! Model berlangganan (subscription) memungkinkan bisnis memprediksi biaya IT dengan lebih mudah.',
-  'Tepat! PaaS cocok untuk developer — platform sudah tersedia, tinggal fokus menulis kode aplikasinya.',
-  'Benar! Microsoft Word yang diinstall di laptop adalah software lokal (on-premise), bukan SaaS. Office 365 berbasis web adalah SaaS.'
-];
+function showModel(type,btn){document.querySelectorAll('.model-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const d=modelDetails[type];document.getElementById('stack-visual').innerHTML=d.rows.map((r,i)=>`<div class="stack-row ${r.cls}" style="animation:slideIn .3s ${i*0.05}s ease both"><div class="stack-icon">${r.icon}</div><div><div class="stack-label">${r.label}</div><div style="font-size:11px;color:rgba(255,255,255,.35);margin-top:2px">${r.sub}</div></div><div class="stack-owner">${r.owner}</div></div>`).join('');document.getElementById('model-info').innerHTML=`<div class="model-info-box"><div class="mib-label">CONTOH LAYANAN</div><div class="mib-text">${d.contoh}</div></div><div class="model-info-box"><div class="mib-label">COCOK UNTUK</div><div class="mib-text">${d.untuk}</div></div>`;}
+showModel('iaas',document.querySelector('.model-btn.iaas'));
 
-function answer(btn, isCorrect, qIndex) {
-  const card = btn.closest('.question-card');
-  if (card.querySelector('.option.correct') || card.querySelector('.option.wrong')) return;
+function highlightArch(node){document.querySelectorAll('.arch-node').forEach(n=>n.classList.remove('highlight'));node.classList.add('highlight');}
+function toggleKonsep(card){const e=card.querySelector('.konsep-extra');const l=card.querySelector('.konsep-expand');e.classList.toggle('open');l.textContent=e.classList.contains('open')?'Tutup ↑':l.textContent.replace('↑','↓').replace('Tutup','Selengkapnya');}
 
-  const feedback = card.querySelector('.feedback');
-  const nextBtn = card.querySelector('.btn-next');
+const platData={gws:{name:'Google Workspace',emoji:'🏢',cat:'Produktivitas & Email',fitur:'Email bisnis (@domain), Google Drive, Docs, Sheets, Slides, Meet, Calendar',harga:'Rp 84rb–280rb/user/bulan (Business Starter, Standard, Plus)',keamanan:'Enkripsi in transit & at rest. Admin console RBAC. 2-step verification. Audit logs.'},notion:{name:'Notion',emoji:'📝',cat:'Dokumen & Manajemen',fitur:'Dokumen, database, wiki, manajemen proyek, template, kalender, AI assistant',harga:'Gratis (personal) / $8–$15/user/bulan (team)',keamanan:'Enkripsi AES-256. Permission berbasis halaman. SSO (Enterprise). Audit log.'},trello:{name:'Trello',emoji:'📋',cat:'Manajemen Proyek',fitur:'Board Kanban, kartu tugas, label, deadline, attachment, power-ups, notifikasi',harga:'Gratis / $5–$17.50/user/bulan',keamanan:'Enkripsi TLS. Kontrol izin per board. 2FA. Admin dashboard.'},zoom:{name:'Zoom',emoji:'🤝',cat:'Video Conference',fitur:'Video call HD, recording cloud, breakout rooms, whiteboard, screen sharing, webinar',harga:'Gratis (40 menit) / $15.99–$19.99/host/bulan',keamanan:'Enkripsi end-to-end. Waiting room. Password meeting. Kontrol host.'},canva:{name:'Canva',emoji:'🎨',cat:'Desain Grafis',fitur:'Template desain, editor drag-and-drop, Brand Kit, kolaborasi tim, video editor, AI tools',harga:'Gratis / Rp 120rb/bulan (Pro) / Custom (Enterprise)',keamanan:'Kontrol akses folder. Brand Kit terkunci. SSO (Enterprise). 2FA.'},shopify:{name:'Shopify',emoji:'🛒',cat:'E-Commerce',fitur:'Toko online, manajemen produk & stok, payment gateway, laporan penjualan, app marketplace',harga:'$39–$399/bulan (Basic, Shopify, Advanced)',keamanan:'SSL certificate gratis. PCI compliant. Fraud analysis. 2FA admin.'},slack:{name:'Slack',emoji:'💬',cat:'Team Messaging',fitur:'Channel per topik, pesan langsung, thread, video call, file sharing, 2000+ integrasi',harga:'Gratis / $7.25–$12.50/user/bulan',keamanan:'Enkripsi data. Enterprise Key Management. DLP. Audit logs. SSO.'},sf:{name:'Salesforce',emoji:'📈',cat:'CRM Enterprise',fitur:'Manajemen leads & kontak, pipeline penjualan, otomatisasi marketing, AI analytics',harga:'$25–$300+/user/bulan tergantung modul',keamanan:'ISO 27001. SOC 2. Enkripsi AES-256. Role & Permission granular.'}};
 
-  card.querySelectorAll('.option').forEach(o => o.disabled = true);
+function showPlat(el,key){document.querySelectorAll('.platform-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');const d=platData[key];document.getElementById('plat-detail').innerHTML=`<div class="pd-header"><div class="pd-emoji">${d.emoji}</div><div><div class="pd-name">${d.name}</div><div class="pd-cat">${d.cat}</div></div></div><div class="pd-grid"><div class="pd-box"><div class="mib-label">⚙️ FITUR UTAMA</div><div class="mib-text">${d.fitur}</div></div><div class="pd-box"><div class="mib-label">💰 HARGA</div><div class="mib-text">${d.harga}</div></div><div class="pd-box"><div class="mib-label">🔐 KEAMANAN</div><div class="mib-text">${d.keamanan}</div></div></div>`;document.getElementById('plat-detail').classList.add('show');}
 
-  if (isCorrect) {
-    btn.classList.add('correct');
-    feedback.textContent = '✅ ' + feedbacks[qIndex];
-    feedback.className = 'feedback show correct-fb';
-    scores[qIndex] = 1;
-  } else {
-    btn.classList.add('wrong');
-    feedback.textContent = '❌ ' + feedbacks[qIndex];
-    feedback.className = 'feedback show wrong-fb';
-    scores[qIndex] = 0;
-    // Show correct
-    card.querySelectorAll('.option').forEach(o => {
-      if (o.onclick.toString().includes('true')) o.classList.add('correct');
-    });
-  }
+let raced=false;
+function runRace(){if(raced)return;raced=true;setTimeout(()=>{document.getElementById('bar-saas').style.width='15%';let t=0;const si=setInterval(()=>{t++;document.getElementById('val-saas').textContent=t+' jam';if(t>=1)clearInterval(si);},200);},300);setTimeout(()=>{document.getElementById('bar-op').style.width='90%';let d=0;const oi=setInterval(()=>{d++;document.getElementById('val-op').textContent=d+' minggu';if(d>=3)clearInterval(oi);},400);},500);const btn=document.querySelector('.race-btn');btn.textContent='✓ SaaS jauh lebih cepat!';btn.disabled=true;btn.style.opacity='.5';}
 
-  nextBtn.classList.add('show');
-  updateProgress(qIndex);
-}
+const kuisConf={k1:{total:3,scores:[],fb:['Benar! Microsoft Word yang diinstall di laptop adalah software lokal — bukan SaaS. Office 365 berbasis web barulah SaaS.','Tepat! Dalam SaaS, vendor mengurus semuanya — server, database, update, keamanan. Pengguna cukup login.','Benar! Google Workspace adalah SaaS — aktif dalam 1 jam, bayar per user/bulan, tanpa beli server.']},k2:{total:3,scores:[],fb:['Benar! Di IaaS, pengguna masih kelola OS ke atas (aplikasi & data). Vendor hanya kelola hardware dan virtualisasi.','Tepat! PaaS (Heroku, Firebase) cocok untuk developer — platform ada, tinggal fokus tulis kode.','Benar! User Interface adalah layer yang langsung diakses pengguna — via browser atau app.']},k3:{total:2,scores:[],fb:['Tepat! Google Workspace menyediakan email bisnis, Google Drive, Docs, Sheets — lengkap untuk startup.','Benar! SaaS aktif dalam hitungan jam — daftar, konfigurasi, selesai. On-Premise butuh beli server + instalasi + konfigurasi berhari-hari.']},k4:{total:2,scores:[],fb:['Benar! RBAC memastikan setiap pengguna hanya akses data sesuai perannya — admin luas, staff terbatas, klien view-only.','Tepat! Postman adalah tool testing API — kirim HTTP request dan cek response JSON apakah data berhasil dikirim antar SaaS.']}};
 
-function nextQ(next) {
-  document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
-  if (next < totalQuestions) {
-    document.querySelector(`[data-q="${next}"]`).classList.add('active');
-    updateProgress(next - 1);
-  }
-}
-
-function showScore() {
-  document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
-  const total = scores.filter(s => s === 1).length;
-  const board = document.getElementById('score-board');
-  board.classList.add('show');
-  document.getElementById('final-score').textContent = total + '/8';
-
-  let msg, color;
-  if (total >= 7) { msg = '🏆 Luar biasa! Kamu sudah sangat paham konsep SaaS!'; color = '#10b981'; }
-  else if (total >= 5) { msg = '👍 Bagus! Tinggal sedikit lagi untuk menguasai semua konsep.'; color = '#f59e0b'; }
-  else { msg = '📚 Jangan menyerah! Baca materi lagi dan coba sekali lagi.'; color = '#ef4444'; }
-
-  const msgEl = document.getElementById('score-msg');
-  msgEl.textContent = msg;
-  msgEl.style.color = color;
-
-  // full progress
-  document.querySelectorAll('.progress-dot').forEach(d => {
-    d.classList.remove('current');
-    d.classList.add('done');
-  });
-}
-
-function updateProgress(current) {
-  const dots = document.querySelectorAll('.progress-dot');
-  dots.forEach((d, i) => {
-    d.classList.remove('done', 'current');
-    if (i < current) d.classList.add('done');
-    else if (i === current) d.classList.add('current');
-  });
-}
-
-function resetQuiz() {
-  scores = [];
-  document.getElementById('score-board').classList.remove('show');
-  document.querySelectorAll('.question-card').forEach((card, i) => {
-    card.classList.remove('active');
-    card.querySelectorAll('.option').forEach(o => {
-      o.classList.remove('correct','wrong');
-      o.disabled = false;
-    });
-    card.querySelector('.feedback').className = 'feedback';
-    card.querySelector('.btn-next').classList.remove('show');
-  });
-  document.querySelector('[data-q="0"]').classList.add('active');
-  initProgress();
-}
-
-function initProgress() {
-  const prog = document.getElementById('quiz-progress');
-  prog.innerHTML = '';
-  for (let i = 0; i < totalQuestions; i++) {
-    const d = document.createElement('div');
-    d.className = 'progress-dot' + (i === 0 ? ' current' : '');
-    prog.appendChild(d);
-  }
-}
-
-initProgress();
+function jawab(btn,isCorrect,qIdx,kid){const card=btn.closest('.q-card');if(card.querySelector('.q-opt.correct')||card.querySelector('.q-opt.wrong'))return;const fb=card.querySelector('.q-fb');const nx=card.querySelector('.q-next');card.querySelectorAll('.q-opt').forEach(o=>o.disabled=true);const conf=kuisConf[kid];if(isCorrect){btn.classList.add('correct');fb.textContent='✅ '+conf.fb[qIdx];fb.className='q-fb show c';conf.scores[qIdx]=1;}else{btn.classList.add('wrong');fb.textContent='❌ '+conf.fb[qIdx];fb.className='q-fb show w';conf.scores[qIdx]=0;card.querySelectorAll('.q-opt').forEach(o=>{if(o.getAttribute('onclick')&&o.getAttribute('onclick').includes('true,'))o.classList.add('correct');});}nx.classList.add('show');updateProg(kid,qIdx);}
+function nextKuis(next,kid){const wrap=document.getElementById(kid);wrap.querySelectorAll('.q-card').forEach(c=>c.classList.remove('active'));const nc=wrap.querySelector(`[data-q="${next}"]`);if(nc)nc.classList.add('active');updateProg(kid,next-1);}
+function selesaiKuis(kid){const conf=kuisConf[kid];const wrap=document.getElementById(kid);wrap.querySelectorAll('.q-card').forEach(c=>c.classList.remove('active'));const total=conf.scores.filter(s=>s===1).length;const sw=document.getElementById('score-'+kid);sw.classList.add('show');document.getElementById('snum-'+kid).textContent=total+'/'+conf.total;const msg=document.getElementById('smsg-'+kid);if(total===conf.total){msg.textContent='🏆 Sempurna! Lanjut ke pertemuan berikutnya!';msg.style.color='var(--green)';}else if(total>=conf.total/2){msg.textContent='👍 Hampir! Review materi dan ulangi.';msg.style.color='var(--orange)';}else{msg.textContent='📚 Baca materi lagi, kamu pasti bisa!';msg.style.color='var(--red)';}document.querySelectorAll('#prog'+kid.replace('k','')+' .q-dot').forEach(d=>{d.classList.remove('cur');d.classList.add('done');});}
+function resetKuis(kid){const conf=kuisConf[kid];conf.scores=[];const wrap=document.getElementById(kid);document.getElementById('score-'+kid).classList.remove('show');wrap.querySelectorAll('.q-card').forEach(c=>{c.classList.remove('active');c.querySelectorAll('.q-opt').forEach(o=>{o.classList.remove('correct','wrong');o.disabled=false;});c.querySelector('.q-fb').className='q-fb';c.querySelector('.q-next').classList.remove('show');});wrap.querySelector('[data-q="0"]').classList.add('active');initProg(kid);}
+function updateProg(kid,cur){const num=kid.replace('k','');const dots=document.querySelectorAll('#prog'+num+' .q-dot');dots.forEach((d,i)=>{d.classList.remove('done','cur');if(i<cur)d.classList.add('done');else if(i===cur)d.classList.add('cur');});}
+function initProg(kid){const num=kid.replace('k','');const prog=document.getElementById('prog'+num);const conf=kuisConf[kid];prog.innerHTML='';for(let i=0;i<conf.total;i++){const d=document.createElement('div');d.className='q-dot'+(i===0?' cur':'');prog.appendChild(d);}}
+['k1','k2','k3','k4'].forEach(initProg);
 </script>
 </body>
 </html>
